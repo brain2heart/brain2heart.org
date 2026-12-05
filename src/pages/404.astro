@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/blocks/PageHead.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
+---
+
+<BaseLayout
+  title="Page not found | brain2heart"
+  description="The page you were looking for is not here. Find brain2heart mentorship, chapters, team and FAQs."
+>
+  <PageHead
+    heading={"This page\nisn't here."}
+    lede="The link may be old, or the page may have moved. Nothing is broken on your end. Here are the places most people are looking for."
+    buttons={[
+      { label: "Back to home", href: "/", style: "primary" },
+      { label: "Contact us", href: "/contact/", style: "ghost" },
+    ]}
+  />
+
+  <Section>
+    <SectionHead
+      heading="Where to next"
+      intro="A few good places to start, whether you want to learn, lead or get in touch."
+    />
+
+    <div class="cards">
+      <a class="card" href="/mentorship/">
+        <h3>Mentorship</h3>
+        <p>Free one-to-one or small-group lessons in health and medicine for middle and high school students.</p>
+        <span class="card-link">Explore mentorship</span>
+      </a>
+      <a class="card" href="/chapters/">
+        <h3>Chapters</h3>
+        <p>See where brain2heart is active, or learn how to start a chapter at your school or library.</p>
+        <span class="card-link">See our chapters</span>
+      </a>
+      <a class="card" href="/meet/">
+        <h3>Meet the team</h3>
+        <p>The students who teach, organise and run brain2heart across the world.</p>
+        <span class="card-link">Meet the team</span>
+      </a>
+      <a class="card" href="/faq/">
+        <h3>FAQ</h3>
+        <p>Answers about mentorship, chapters, school partnerships, volunteer hours and donations.</p>
+        <span class="card-link">Read the FAQ</span>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>
