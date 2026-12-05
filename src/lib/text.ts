@@ -13,3 +13,22 @@ export function formatEventDate(value: Date): string {
     timeZone: "UTC",
   }).format(value);
 }
+
+export function formatEventDateRange(start: Date, end?: Date): string {
+  if (!end || end.getTime() === start.getTime()) {
+    return formatEventDate(start);
+  }
+
+  if (
+    start.getUTCFullYear() === end.getUTCFullYear() &&
+    start.getUTCMonth() === end.getUTCMonth()
+  ) {
+    const month = new Intl.DateTimeFormat("en-US", {
+      month: "long",
+      timeZone: "UTC",
+    }).format(start);
+    return `${month} ${start.getUTCDate()}–${end.getUTCDate()}, ${start.getUTCFullYear()}`;
+  }
+
+  return `${formatEventDate(start)} – ${formatEventDate(end)}`;
+}

@@ -82,8 +82,9 @@ Admin routes:
 - Fixed pages: `src/content/fixed-pages/*.yaml`.
 - Team and chapters: `src/content/team/*.yaml`, `src/content/chapters/*.yaml`.
 - FAQs: `src/content/faqs/*/index.mdx`.
-- Events: `src/content/events/*.yaml` (currently empty; the build warning is
-  expected).
+- Events: `src/content/events/*.yaml`. The April Jeopardy fundraiser is kept
+  as a past event. Each event's optional **Event details** field (Markdown)
+  renders at `/events/<slug>/`.
 - Keystatic fields for every page/collection live in `keystatic.config.ts`.
 - MDX content components are defined in `src/lib/content-components.ts`, mapped
   to Astro in `src/components/mdx.ts`, and implemented under

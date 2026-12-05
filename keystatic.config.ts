@@ -215,13 +215,28 @@ export default config({
           name: { label: "Title", validation: { isRequired: true } },
         }),
         description: multiline("Description"),
+        details: fields.text({
+          label: "Event details",
+          description:
+            "Markdown is supported. This appears on the event's own page.",
+          multiline: true,
+        }),
         startDate: fields.date({
           label: "Start date",
           validation: { isRequired: true },
         }),
         endDate: fields.date({ label: "End date" }),
         location: optionalText("Location"),
-        registrationUrl: optionalText("Registration link"),
+        registrationUrl: fields.text({
+          label: "Registration link",
+          description: "Full URL, including https://",
+          validation: {
+            pattern: {
+              regex: /^(?:https?:\/\/[^\s]+)?$/i,
+              message: "Enter a full URL starting with http:// or https://.",
+            },
+          },
+        }),
         draft: fields.checkbox({ label: "Draft", defaultValue: false }),
       },
     }),

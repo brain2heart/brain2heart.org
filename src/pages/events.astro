@@ -5,18 +5,24 @@ import PageHead from "../components/blocks/PageHead.astro";
 import RichText from "../components/RichText.astro";
 import Section from "../components/Section.astro";
 import SectionHead from "../components/SectionHead.astro";
-import { formatEventDate } from "../lib/text";
+import { formatEventDateRange } from "../lib/text";
 
 const page = await getEntry("sitePages", "events");
 if (!page) throw new Error("Missing events page settings");
 
-const now = new Date();
+// Dates in the CMS are date-only values. Compare against the start of today
+// (UTC, matching formatEventDate) so an event happening today still counts as
+// upcoming, and keep multi-day events upcoming until their end date passes.
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
 const events = (await getCollection("events", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.startDate.valueOf() - b.data.startDate.valueOf(),
 );
-const upcoming = events.filter((event) => event.data.startDate >= now);
+const upcoming = events.filter(
+  (event) => (event.data.endDate ?? event.data.startDate) >= today,
+);
 const past = events
-  .filter((event) => event.data.startDate < now)
+  .filter((event) => (event.data.endDate ?? event.data.startDate) < today)
   .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf());
 ---
 
@@ -30,11 +36,23 @@ const past = events
         {upcoming.map((event) => (
           <article class="event-card">
             <div>
-              <h3>{event.data.title}</h3>
+              <h3>
+                <a href={`/events/${event.id}/`}>{event.data.title}</a>
+              </h3>
               <p>{event.data.description}</p>
+              {event.data.registrationUrl && (
+                <a
+                  class="text-link event-register"
+                  href={event.data.registrationUrl}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Register <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
             <span class="event-meta">
-              {formatEventDate(event.data.startDate)}
+              {formatEventDateRange(event.data.startDate, event.data.endDate)}
               {event.data.location ? ` · ${event.data.location}` : ""}
             </span>
           </article>
@@ -54,11 +72,13 @@ const past = events
         {past.map((event) => (
           <article class="event-card">
             <div>
-              <h3>{event.data.title}</h3>
+              <h3>
+                <a href={`/events/${event.id}/`}>{event.data.title}</a>
+              </h3>
               <p>{event.data.description}</p>
             </div>
             <span class="event-meta">
-              {formatEventDate(event.data.startDate)}
+              {formatEventDateRange(event.data.startDate, event.data.endDate)}
               {event.data.location ? ` · ${event.data.location}` : ""}
             </span>
           </article>

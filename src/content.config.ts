@@ -76,6 +76,7 @@ const events = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    details: z.string().optional(),
     startDate: z.coerce.date(),
     endDate: z.coerce.date().optional(),
     location: z.string().optional(),
