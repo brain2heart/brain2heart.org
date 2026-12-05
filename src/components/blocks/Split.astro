@@ -7,9 +7,9 @@ import Section from "../Section.astro";
 const {
   heading,
   body,
-  bullets,
+  bullets = [],
   note,
-  buttons,
+  buttons = [],
   media,
   mediaAlt,
   caption,
@@ -44,6 +44,9 @@ const mediaClass =
       <BulletList items={bullets} />
       <RichText content={note} />
       <ButtonRow buttons={buttons} />
+      {Astro.slots.has("default") && (
+        <div class="rich-text"><slot /></div>
+      )}
     </div>
 
     {media && mediaPosition !== "left" && (

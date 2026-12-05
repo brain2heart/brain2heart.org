@@ -1,12 +1,15 @@
 ---
-import { getEntry } from "astro:content";
+import { getEntry, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Blocks from "../components/Blocks.astro";
+import components from "../components/mdx";
 
 const page = await getEntry("pages", "home");
 if (!page) throw new Error("Missing home page content");
+const { Content } = await render(page);
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <Blocks sections={page.data.sections} />
+  <div class="mdx-content">
+    <Content components={components} />
+  </div>
 </BaseLayout>

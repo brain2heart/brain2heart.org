@@ -2,7 +2,7 @@
 import ButtonRow from "../ButtonRow.astro";
 import RichText from "../RichText.astro";
 
-const { heading, body, buttons, id } = Astro.props;
+const { heading, body, buttons = [], id } = Astro.props;
 ---
 
 <section class="cta-band" id={id}>
@@ -12,5 +12,6 @@ const { heading, body, buttons, id } = Astro.props;
       <RichText content={body} />
     </div>
     <ButtonRow buttons={buttons} />
+    <slot />
   </div>
 </section>

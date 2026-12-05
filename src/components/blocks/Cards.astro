@@ -2,7 +2,7 @@
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
-const { heading, intro, items, tone, id } = Astro.props;
+const { heading, intro, items = [], tone, id } = Astro.props;
 ---
 
 <Section tone={tone} id={id}>
@@ -20,5 +20,6 @@ const { heading, intro, items, tone, id } = Astro.props;
         </CardTag>
       );
     })}
+    <slot />
   </div>
 </Section>

@@ -2,3 +2,7 @@
 /node_modules/
 /dist/
 /.astro/
+
+# Keystatic writes GitHub App credentials here
+.env
+.env.*

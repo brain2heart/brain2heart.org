@@ -1,0 +1,13 @@
+---
+interface Props {
+  heading?: string;
+  card?: boolean;
+}
+
+const { heading, card = false } = Astro.props;
+---
+
+<div class={card ? "column-card" : "prose"}>
+  {heading && <h3>{heading}</h3>}
+  <div class="rich-text"><slot /></div>
+</div>

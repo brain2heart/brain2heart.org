@@ -3,15 +3,16 @@ import ButtonRow from "../ButtonRow.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
-const { heading, intro, items, buttons, tone, id } = Astro.props;
+const { heading, intro, items = [], buttons = [], tone, id } = Astro.props;
 ---
 
 <Section tone={tone} id={id}>
   <SectionHead heading={heading} intro={intro} />
-  <ol class="units">
+  <div class="units">
     {items.map((item: string) => (
-      <li class="unit"><strong>{item}</strong></li>
+      <div class="unit"><strong>{item}</strong></div>
     ))}
-  </ol>
+    <slot />
+  </div>
   <ButtonRow buttons={buttons} />
 </Section>

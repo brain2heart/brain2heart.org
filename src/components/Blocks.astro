@@ -15,7 +15,10 @@ import Steps from "./blocks/Steps.astro";
 import Units from "./blocks/Units.astro";
 
 interface Props {
-  sections: Array<{ type: string; [key: string]: unknown }>;
+  sections: Array<{
+    discriminant: string;
+    value: Record<string, unknown>;
+  }>;
 }
 
 const { sections } = Astro.props;
@@ -39,6 +42,6 @@ const registry: Record<string, any> = {
 ---
 
 {sections.map((section) => {
-  const Block = registry[section.type];
-  return Block ? <Block {...section} /> : null;
+  const Block = registry[section.discriminant];
+  return Block ? <Block {...section.value} /> : null;
 })}

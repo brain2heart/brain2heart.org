@@ -3,7 +3,7 @@ import ButtonRow from "../ButtonRow.astro";
 import Headline from "../Headline.astro";
 import RichText from "../RichText.astro";
 
-const { heading, lede, buttons } = Astro.props;
+const { heading, lede, buttons = [] } = Astro.props;
 ---
 
 <section class="page-head">
@@ -11,5 +11,6 @@ const { heading, lede, buttons } = Astro.props;
     <Headline text={heading} level={1} class="display" />
     <RichText content={lede} class="lede" />
     <ButtonRow buttons={buttons} />
+    <slot />
   </div>
 </section>

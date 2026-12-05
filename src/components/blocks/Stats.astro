@@ -3,15 +3,61 @@ import BulletList from "../BulletList.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
-const { heading, intro, items, listHeading, bullets, aside, tone, id } = Astro.props;
-const hasFollow = bullets.length > 0 || aside;
+const {
+  heading,
+  intro,
+  items = [],
+  stats,
+  listHeading,
+  bullets,
+  aside,
+  asideImage,
+  asideAlt,
+  asideCaption,
+  tone,
+  id,
+} = Astro.props;
+
+const statItems: Array<{ value: string; label: string }> = stats
+  ? String(stats)
+      .split("\n")
+      .map((line) => {
+        const [value, ...label] = line.split("|");
+        return {
+          value: (value ?? "").trim(),
+          label: label.join("|").trim(),
+        };
+      })
+      .filter((item) => item.value && item.label)
+  : items;
+
+const bulletItems =
+  typeof bullets === "string"
+    ? bullets
+        .split("\n")
+        .map((text) => text.trim())
+        .filter(Boolean)
+        .map((text) => ({ text }))
+    : (bullets ?? []);
+
+const statsAside =
+  aside ??
+  (asideImage
+    ? {
+        image: asideImage,
+        alt: asideAlt ?? "",
+        caption: asideCaption ?? "",
+      }
+    : undefined);
+
+const hasFollow = bulletItems.length > 0 || Boolean(statsAside);
 ---
 
 <Section tone={tone} id={id}>
   <SectionHead heading={heading} intro={intro} />
 
   <div class="stats">
-    {items.map((item: { value: string; label: string }) => (
+    {statItems.map((item) => (
       <div class="stat">
         <b>{item.value}</b>
         <span>{item.label}</span>
@@ -20,15 +66,15 @@ const hasFollow = bullets.length > 0 || aside;
   </div>
 
   {hasFollow && (
-    <div class:list={["split", "stats-follow", !aside && "stats-follow--single"]}>
+    <div class:list={["split", "stats-follow", !statsAside && "stats-follow--single"]}>
       <div>
         {listHeading && <h3>{listHeading}</h3>}
-        <BulletList items={bullets} />
+        <BulletList items={bulletItems} />
       </div>
-      {aside && (
+      {statsAside?.image && (
         <div class="stats-aside">
-          <img src={aside.image} alt={aside.alt} />
-          <p>{aside.caption}</p>
+          <img src={statsAside.image} alt={statsAside.alt} />
+          <p>{statsAside.caption}</p>
         </div>
       )}
     </div>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  items: string | string[];
+}
+
+const { items } = Astro.props;
+const list = (Array.isArray(items) ? items : String(items ?? "").split("\n"))
+  .map((item) => item.trim())
+  .filter(Boolean);
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {list.map((item: string) => (
+          <>
+            <span>{item}</span>
+            <i>•</i>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

@@ -13,7 +13,7 @@ const {
   badgeValue,
   badgeLabel,
   note,
-  buttons,
+  buttons = [],
 } = Astro.props;
 ---
 
@@ -23,6 +23,7 @@ const {
       <Headline text={heading} level={1} />
       <RichText content={lede} class="lede" />
       <ButtonRow buttons={buttons} />
+      <slot />
       {note && <p class="hero-note">{note}</p>}
     </div>
 

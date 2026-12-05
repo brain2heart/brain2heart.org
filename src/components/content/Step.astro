@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="step">
+  <span class="step-num step-num--auto"></span>
+  <h3>{title}</h3>
+  <div class="rich-text"><slot /></div>
+</div>

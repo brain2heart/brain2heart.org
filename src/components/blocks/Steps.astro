@@ -4,20 +4,22 @@ import RichText from "../RichText.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
-const { heading, intro, body, items, buttons, tone, id } = Astro.props;
+const { heading, intro, body, items = [], buttons = [], tone, id } =
+  Astro.props;
 ---
 
 <Section tone={tone} id={id}>
   <SectionHead heading={heading} intro={intro} />
   {body && <RichText content={body} class="prose" />}
-  <ol class="steps">
+  <div class="steps">
     {items.map((item: { title: string; text: string }, index: number) => (
-      <li class="step">
+      <div class="step">
         <span class="step-num">{index + 1}</span>
         <h3>{item.title}</h3>
         <p>{item.text}</p>
-      </li>
+      </div>
     ))}
-  </ol>
+    <slot />
+  </div>
   <ButtonRow buttons={buttons} />
 </Section>

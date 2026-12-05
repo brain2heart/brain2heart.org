@@ -3,7 +3,7 @@ import ColumnContent from "./ColumnContent.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
-const { heading, intro, columns, tone, id } = Astro.props;
+const { heading, intro, columns = [], tone, id } = Astro.props;
 ---
 
 <Section tone={tone} id={id}>
@@ -12,5 +12,6 @@ const { heading, intro, columns, tone, id } = Astro.props;
     {columns.map((column: any) => (
       <ColumnContent {...column} />
     ))}
+    <slot />
   </div>
 </Section>

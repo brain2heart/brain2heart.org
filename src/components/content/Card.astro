@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { title, href, linkLabel } = Astro.props;
+const CardTag = href ? "a" : "div";
+---
+
+<CardTag class="card" href={href}>
+  <h3>{title}</h3>
+  <div class="rich-text"><slot /></div>
+  {href && linkLabel && <span class="card-link">{linkLabel}</span>}
+</CardTag>
