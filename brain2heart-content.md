@@ -29,7 +29,7 @@
 
 ### Logo
 
-![brain2heart logo](assets/photos/brain2heartlogo.61912955.webp)
+![brain2heart logo](assets/photos/logo.webp)
 
 Serif lowercase "brain" and "heart" in hot pink, split by an oversized, ornate ampersand-style numeral **2**. Soft pink glow behind the mark. Reads elegant and editorial rather than clinical.
 
@@ -109,7 +109,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 
 ### Founder quote
 
-![Group photo of brain2heart students holding handmade signs](assets/photos/brain2heartgroup.aab1d4b3.webp)
+![Group photo of brain2heart students holding handmade signs](assets/photos/group.webp)
 
 > "As someone who found it difficult to learn about health and medicine due to the scarcity of accessible resources, I wish to help students overcome the challenges they may encounter when trying to acquire knowledge about health and medicine, especially due to the limited availability of free learning resources."
 >
@@ -142,7 +142,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 >
 > We strive to make a long lasting impact on the growing influence of the health industry across the country, while fostering a close-knit community within students that have a spike for various passions.
 
-![Students in a science classroom](assets/photos/class.1bcad7e4.webp)
+![Students in a science classroom](assets/photos/class.webp)
 
 ### Our mission
 
@@ -157,7 +157,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 - 3 local chapters in New York, Pittsburgh, and Memphis
 - Organized fundraisers for skin cancer and lung cancer
 
-![Students making holiday crafts at a long table](assets/photos/art.5351c4d4.webp)
+![Students making holiday crafts at a long table](assets/photos/crafts.webp)
 
 *The "3 local chapters" line is stale — the Chapters page lists 11 locations, including Alexandria, Egypt.*
 
@@ -173,7 +173,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 >
 > Our mentors are mainly knowledgeable students that have taken college-level courses and will conduct weekly sessions with mentees via Zoom while providing a safe and interactive learning environment. Our program is completely free of cost to all participants as we put the educational opportunities of today's youth as the foundation point of Brain2Heart.
 
-![Zoom slide titled "Chemical Equations" with a mentor on camera](assets/photos/chemicalequations.2d4e6f19.png)
+![Zoom slide titled "Chemical Equations" with a mentor on camera](assets/photos/lesson.png)
 
 ### Program details
 
@@ -263,19 +263,19 @@ City-skyline photography, one per chapter, displayed as circular crops:
 
 | Chapter | File |
 |---|---|
-| Pittsburgh | `assets/photos/chapter-pittsburgh.webp` |
-| Memphis | `assets/photos/chapter-memphis.webp` |
-| San Diego | `assets/photos/chapter-san-diego.webp` |
-| Brevard County | `assets/photos/chapter-brevard-county.webp` |
-| Long Island | `assets/photos/chapter-long-island.webp` |
-| Chicago | `assets/photos/chapter-chicago.webp` |
-| Waynesville | `assets/photos/chapter-waynesville.webp` |
-| South Brunswick | `assets/photos/chapter-south-brunswick.webp` |
-| Alexandria | `assets/photos/chapter-alexandria.webp` |
-| Warrensburg | `assets/photos/chapter-warrensburg.webp` |
-| Rochester | `assets/photos/chapter-rochester.webp` |
+| Pittsburgh | `assets/photos/pittsburgh.webp` |
+| Memphis | `assets/photos/memphis.webp` |
+| San Diego | `assets/photos/san-diego.webp` |
+| Brevard County | `assets/photos/brevard-county.webp` |
+| Long Island | `assets/photos/long-island.webp` |
+| Chicago | `assets/photos/chicago.webp` |
+| Waynesville | `assets/photos/waynesville.webp` |
+| South Brunswick | `assets/photos/south-brunswick.webp` |
+| Alexandria | `assets/photos/alexandria.webp` |
+| Warrensburg | `assets/photos/warrensburg.webp` |
+| Rochester | `assets/photos/rochester.webp` |
 
-![Pittsburgh skyline at dusk](assets/photos/chapter-pittsburgh.webp)
+![Pittsburgh skyline at dusk](assets/photos/pittsburgh.webp)
 
 ---
 
@@ -478,26 +478,26 @@ All originals were downloaded from `https://brain2heart.org/_next/static/media/`
 
 | File | What it shows |
 |---|---|
-| `brain2heartlogo.61912955.webp` | Primary logo — serif "brain 2 heart" in pink, 2500×1250 |
-| `brain2heartgroup.aab1d4b3.webp` | Group of six students outdoors holding hand-painted "support brain2heart" signs |
-| `class.1bcad7e4.webp` | Students seated at lab benches in a school science classroom |
-| `art.5351c4d4.webp` | Students making holiday ornaments/crafts around a long table (mugs, scissors, beads) |
-| `art2.490b0874.png` | Tighter crop of the same craft-table scene |
-| `brainthingy.16935843.webp` | Anatomical brain model on a stand, blurred lab background |
-| `chemicalequations.2d4e6f19.png` | Screenshot of a Zoom mentorship lesson on chemical equations/photosynthesis |
-| `stiftung.7f79ec20.webp` | Stiftung Entrepreneurship partner logo |
-| `chapter-*.webp` (11) | City skyline photo for each chapter (Pittsburgh, Memphis, San Diego, Brevard County, Long Island, Chicago, Waynesville, South Brunswick, Alexandria, Warrensburg, Rochester) |
+| `logo.webp` | Primary logo — serif "brain 2 heart" in pink, 2500×1250 |
+| `group.webp` | Group of six students outdoors holding hand-painted "support brain2heart" signs |
+| `class.webp` | Students seated at lab benches in a school science classroom |
+| `crafts.webp` | Students making holiday ornaments/crafts around a long table (mugs, scissors, beads) |
+| `crafts-2.png` | Tighter crop of the same craft-table scene |
+| `brain-model.webp` | Anatomical brain model on a stand, blurred lab background |
+| `lesson.png` | Screenshot of a Zoom mentorship lesson on chemical equations/photosynthesis |
+| `stiftung.webp` | Stiftung Entrepreneurship partner logo |
+| `pittsburgh.webp`, `memphis.webp`, … (11) | City skyline photo for each chapter (Pittsburgh, Memphis, San Diego, Brevard County, Long Island, Chicago, Waynesville, South Brunswick, Alexandria, Warrensburg, Rochester) |
 | `deco-city.gif` / `deco-hands.gif` / `deco-emailfooter.gif` | Animated homepage and footer backgrounds (13 MB city loop; left on the live site, not archived here for repo weight) |
 
 ### Key photos
 
-![Anatomical brain model](assets/photos/brainthingy.16935843.webp)
+![Anatomical brain model](assets/photos/brain-model.webp)
 
-![Students making crafts](assets/photos/art2.490b0874.png)
+![Students making crafts](assets/photos/crafts-2.png)
 
-![Zoom lesson on chemical equations](assets/photos/chemicalequations.2d4e6f19.png)
+![Zoom lesson on chemical equations](assets/photos/lesson.png)
 
-![Stiftung Entrepreneurship logo](assets/photos/stiftung.7f79ec20.webp)
+![Stiftung Entrepreneurship logo](assets/photos/stiftung.webp)
 
 ---
 
