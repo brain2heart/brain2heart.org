@@ -369,10 +369,15 @@ p:last-child { margin-bottom: 0; }
 }
 .marquee-track {
   display: flex;
-  align-items: center;
-  gap: 34px;
   width: max-content;
   animation: marquee 46s linear infinite;
+}
+.marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
 }
 .marquee-track span {
   font-family: var(--serif);
