@@ -2,6 +2,7 @@
 /node_modules/
 /dist/
 /.astro/
+/.vercel/
 
 # Keystatic writes GitHub App credentials here
 .env

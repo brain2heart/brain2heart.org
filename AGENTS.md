@@ -2,13 +2,14 @@
 
 ## What this project is
 
-brain2heart.org: a static Astro site with a locally hosted Keystatic CMS.
+brain2heart.org: an Astro site with a Keystatic CMS, deployed as one Vercel
+project.
 
 - Public site: `src/pages/index.astro` and `src/pages/[slug].astro`.
-- Deploy: GitHub Pages via `.github/workflows/deploy.yml` on pushes to `main`.
-  CI uses Node 24, npm and `npm run build`.
-- The production build is fully static. Keystatic admin routes are only mounted
-  when `NODE_ENV !== "production"` (see `astro.config.mjs`).
+- Deploy: Vercel via its Git integration. `npm run build` emits a Vercel Build
+  Output through `@astrojs/vercel`, with `/keystatic` and `/api/keystatic` as
+  serverless routes. GitHub Pages is retired.
+- Public pages are prerendered; the Keystatic admin and API run on demand.
 - Design: soft pink/blush/stone palette, Cormorant display type, Outfit body
   type, circular photos. Preserve it unless the task explicitly asks otherwise.
 
@@ -18,9 +19,13 @@ brain2heart.org: a static Astro site with a locally hosted Keystatic CMS.
 npm ci                 # install from package-lock.json
 npm run cms            # astro dev --host 0.0.0.0; admin at /keystatic/
 npm run dev            # same dev server, without implying CMS work
-npm run build          # production static build; must pass before finishing
-npm run preview        # preview the static build
+PUBLIC_KEYSTATIC_LOCAL=0 npm run build  # production-equivalent Vercel build
+npm run preview        # local preview; does not emulate Vercel routing
 ```
+
+`npm run build` uses the local Keystatic storage if `.env` sets
+`PUBLIC_KEYSTATIC_LOCAL=1`. Override it with `PUBLIC_KEYSTATIC_LOCAL=0` when
+checking the build that Vercel will produce.
 
 There is no test suite. `npm run build` is the main automated check.
 
@@ -28,18 +33,35 @@ There is no test suite. `npm run build` is the main automated check.
 
 Keystatic is configured in `keystatic.config.ts`.
 
-- With `PUBLIC_KEYSTATIC_LOCAL=1`, storage is the local filesystem and no
-  GitHub sign-in is needed. This is developer mode; put it in the untracked
-  `.env`, never commit that file.
-- Without that flag, storage is GitHub (`jayjxon/brain2heart.org` by default,
-  overridable with `PUBLIC_KEYSTATIC_GITHUB_REPO`). Saves become commits.
+- The admin is mounted in every build. Local development can use the
+  filesystem by setting `PUBLIC_KEYSTATIC_LOCAL=1` in the untracked `.env`;
+  never commit that file.
+- On Vercel, leave `PUBLIC_KEYSTATIC_LOCAL` unset so storage is GitHub
+  (`jayjxon/brain2heart.org` by default, overridable with
+  `PUBLIC_KEYSTATIC_GITHUB_REPO`). Saves become commits.
 - GitHub App sign-in is not configured in this repository yet. It requires a
-  GitHub App installed on the repository/org and:
+  GitHub App installed on the repository/org and these Vercel environment
+  variables:
   `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`,
   `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
   Editors need GitHub accounts with write access to the repository. Never put
   these values in source or commit them.
-- Do not reintroduce Pages CMS or Keystatic Cloud.
+- The GitHub App callback URL must be
+  `https://<your-Vercel-domain>/api/keystatic/github/oauth/callback`.
+- Do not reintroduce Pages CMS, Keystatic Cloud or the GitHub Pages workflow.
+
+Vercel project settings:
+
+- Import the GitHub repo as an Astro project; keep the default build command
+  `npm run build`. The adapter writes `.vercel/output`; do not set a custom
+  output directory.
+- Add the four Keystatic variables above to Production (and Preview if you use
+  preview deployments). Do not add `PUBLIC_KEYSTATIC_LOCAL`.
+- Add `brain2heart.org` and `www.brain2heart.org` in Vercel, then follow its
+  DNS instructions. Vercel can use records at an external DNS provider; moving
+  nameservers is not required.
+- Vercel Hobby is limited to personal/non-commercial use under Vercel's terms;
+  use Pro if the organisation's use does not fit that definition.
 
 Admin routes:
 
@@ -126,8 +148,9 @@ Rules of thumb:
 
 - `astro.config.mjs` sets `trailingSlash: "ignore"`. Keystatic admin links do
   not use trailing slashes; changing this to `"always"` makes editor links 404.
-- Keystatic requires the dev server for admin routes. A static `build` or
-  `preview` does not include the admin.
+- Keep the Vercel adapter and the Keystatic integration in the build. A
+  static-only build without the adapter cannot serve `/keystatic`.
+- `public/CNAME` was removed with the GitHub Pages setup. Do not re-add it.
 - Vite host allowlisting is configured from `ASTRO_ALLOWED_HOSTS`
   (comma-separated). Use that for cloud/preview hosts; do not hardcode hosts in
   tracked config.
@@ -138,8 +161,9 @@ Rules of thumb:
 
 ## Debugging checklist
 
-1. **Editor link is 404**: confirm the dev server is running with `npm run cms`,
-   `NODE_ENV` is not `production`, and `trailingSlash` is still `"ignore"`.
+1. **Editor link is 404**: confirm the Vercel deployment built with
+   `@astrojs/vercel`, `trailingSlash` is still `"ignore"`, and the GitHub App
+   callback matches the deployed domain. Locally, use `npm run cms`.
 2. **Editor says `Field validation failed`**:
    - Read the full error; it includes the MDX source line.
    - Open that page in `src/content/pages/*.mdx` and check the component at that
@@ -155,10 +179,13 @@ Rules of thumb:
 4. **Save fails in local mode**: confirm `PUBLIC_KEYSTATIC_LOCAL=1` is visible
    to the dev server (restart after editing `.env`). Keystatic writes directly
    to the tracked MDX/YAML file. Back up the file before a save round-trip test
-   and restore it afterward.
+   and restore it afterward. On Vercel, a save failure usually means a missing
+   GitHub App variable or `PUBLIC_KEYSTATIC_LOCAL` is set.
 5. **Build fails after content edits**: run `npm run build`; Astro reports the
    file and line. Check frontmatter against `src/content.config.ts` and image
-   paths under `public/assets/photos`.
+   paths under `public/assets/photos`. A successful build prints
+   `adapter: @astrojs/vercel` and creates `.vercel/output`; verify
+   `/keystatic` and `/api/keystatic` appear in `.vercel/output/config.json`.
 6. **Cloud preview returns a host error**: bind to `0.0.0.0` (the npm scripts
    do) and set `ASTRO_ALLOWED_HOSTS` to the exact preview hostname. A 403 host
    rejection is not a working preview.

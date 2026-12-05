@@ -2,11 +2,10 @@ import { collection, config, fields, singleton } from "@keystatic/core";
 import { contentComponents } from "./src/lib/content-components";
 
 /**
- * Keystatic runs locally in GitHub mode: editors sign in with a GitHub account
- * that has write access to this repository, and every save is a commit.
- *
- * Set PUBLIC_KEYSTATIC_LOCAL=1 to use the filesystem without signing in
- * (developer mode). PUBLIC_KEYSTATIC_GITHUB_REPO overrides the repository.
+ * Keystatic runs in GitHub mode on Vercel: editors sign in with a GitHub
+ * account that has write access to this repository, and every save is a
+ * commit. Local development can use the filesystem instead by setting
+ * PUBLIC_KEYSTATIC_LOCAL=1. PUBLIC_KEYSTATIC_GITHUB_REPO overrides the repo.
  */
 const repo =
   import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO ??
