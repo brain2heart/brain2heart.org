@@ -91,6 +91,10 @@ Admin routes:
   `src/components/blocks/` and `src/components/content/`.
 - Images use `public/assets/photos` and `/assets/photos/...` paths. Use the
   Keystatic image fields; do not hotlink external images.
+- SEO metadata lives in `src/layouts/BaseLayout.astro` (canonical, Open Graph,
+  Twitter, Organization/WebSite JSON-LD). Page-specific JSON-LD is passed via
+  the `jsonLd` prop. `@astrojs/sitemap` generates `sitemap-index.xml`;
+  `public/robots.txt` points to it and excludes Keystatic.
 
 ## Keystatic MDX rule: keep children as blocks
 

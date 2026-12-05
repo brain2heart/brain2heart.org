@@ -22,11 +22,66 @@ const dateLabel = formatEventDateRange(
   event.data.startDate,
   event.data.endDate,
 );
+const site = Astro.site ?? new URL("https://brain2heart.org/");
+const eventUrl = new URL(Astro.url.pathname, site);
+const isOnline = event.data.location?.toLowerCase().includes("online") ?? false;
+const eventSchema = {
+  "@type": "Event",
+  name: event.data.title,
+  description: event.data.description,
+  startDate: event.data.startDate.toISOString().slice(0, 10),
+  ...(event.data.endDate
+    ? { endDate: event.data.endDate.toISOString().slice(0, 10) }
+    : {}),
+  url: eventUrl.href,
+  image: new URL("/assets/og-image.png", site).href,
+  eventStatus: "https://schema.org/EventScheduled",
+  ...(event.data.location
+    ? {
+        eventAttendanceMode: isOnline
+          ? "https://schema.org/OnlineEventAttendanceMode"
+          : "https://schema.org/OfflineEventAttendanceMode",
+        location: isOnline
+          ? {
+              "@type": "VirtualLocation",
+              name: event.data.location,
+              url: eventUrl.href,
+            }
+          : { "@type": "Place", name: event.data.location },
+      }
+    : {}),
+  organizer: { "@id": `${site.origin}/#organization` },
+};
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: new URL("/", site).href,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Events",
+      item: new URL("/events/", site).href,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: event.data.title,
+      item: eventUrl.href,
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${event.data.title} | brain2heart`}
   description={event.data.description}
+  type="article"
+  jsonLd={[eventSchema, breadcrumbSchema]}
 >
   <PageHead
     heading={event.data.title}

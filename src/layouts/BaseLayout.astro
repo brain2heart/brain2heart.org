@@ -4,15 +4,61 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
+type StructuredData = Record<string, unknown>;
+
 interface Props {
   title: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: StructuredData | StructuredData[];
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  image = "/assets/og-image.png",
+  imageAlt = "brain2heart students holding hand-painted signs at a community event",
+  type = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
 const site = Astro.site ?? new URL("https://brain2heart.org/");
 const canonical = new URL(Astro.url.pathname, site);
-const socialImage = new URL("/assets/og-image.png", site);
+const socialImage = new URL(image, site);
+const siteOrigin = site.origin;
+const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteOrigin}/#organization`,
+      name: "brain2heart",
+      url: new URL("/", site).href,
+      logo: new URL("/assets/photos/logo.webp", site).href,
+      description:
+        "brain2heart is a student-led non-profit spreading health and medical awareness and connecting young students to free mentorship, local chapters and healthcare opportunities.",
+      sameAs: [
+        "https://www.linkedin.com/company/brain2heart/",
+        "https://www.instagram.com/brain2heartorg/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#website`,
+      name: "brain2heart",
+      url: new URL("/", site).href,
+      inLanguage: "en",
+      publisher: { "@id": `${siteOrigin}/#organization` },
+    },
+    ...pageSchemas,
+  ],
+};
 ---
 
 <!doctype html>
@@ -22,11 +68,22 @@ const socialImage = new URL("/assets/og-image.png", site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow"}
+    />
     <meta name="theme-color" content="#faf8f5" />
+    <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="sitemap"
+      type="application/xml"
+      href="/sitemap-index.xml"
+    />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content="brain2heart" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
@@ -34,16 +91,15 @@ const socialImage = new URL("/assets/og-image.png", site);
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="brain2heart students holding hand-painted signs at a community event"
-    />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage.href} />
-    <meta name="twitter:image:alt" content="brain2heart students at a community event" />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

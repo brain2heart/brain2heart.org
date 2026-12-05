@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import vercel from "@astrojs/vercel";
+import sitemap from "@astrojs/sitemap";
 import keystatic from "@keystatic/astro";
 
 const allowedHosts = (process.env.ASTRO_ALLOWED_HOSTS ?? "")
@@ -18,6 +19,17 @@ export default defineConfig({
   // The site and the Keystatic admin are one deployment. Vercel runs the
   // on-demand admin/API routes; the public pages stay prerendered.
   adapter: vercel(),
-  integrations: [mdx(), react(), keystatic()],
+  integrations: [
+    mdx(),
+    react(),
+    keystatic(),
+    sitemap({
+      filter: (page) =>
+        !page.includes("/keystatic") &&
+        !page.includes("/api/") &&
+        !page.endsWith("/404/") &&
+        !page.endsWith("/404"),
+    }),
+  ],
   vite: allowedHosts.length ? { server: { allowedHosts } } : {},
 });
