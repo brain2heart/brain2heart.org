@@ -27,6 +27,9 @@
   --section: clamp(64px, 9vw, 132px);
   --radius: 12px;
   --radius-lg: 18px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ---------- Reset ---------- */
@@ -49,7 +52,12 @@ body {
 }
 
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--pink-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a {
+  color: var(--pink-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
 a:hover { color: var(--ink); }
 button { font: inherit; }
 ul, ol { margin: 0; padding: 0; }
@@ -187,19 +195,16 @@ p:last-child { margin-bottom: 0; }
 }
 
 .nav-link {
+  position: relative;
   display: inline-block;
   padding: 6px 0;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
 }
 .nav-link:hover { color: var(--pink-ink); }
-.nav-link[aria-current="page"] {
-  color: var(--pink-ink);
-  border-bottom-color: var(--pink-deep);
-}
+.nav-link[aria-current="page"] { color: var(--pink-ink); }
 
 .header-cta { flex-shrink: 0; }
 
@@ -818,7 +823,6 @@ a.card:hover h3 { color: var(--pink-ink); }
   color: var(--pink-deep);
   transition: transform 0.2s ease;
 }
-.faq details[open] summary::after { content: "–"; }
 .faq details p {
   margin: 0 0 22px;
   max-width: 66ch;
@@ -1057,8 +1061,31 @@ a.card:hover h3 { color: var(--pink-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .marquee-track { animation: none; }
-  .btn, .card { transition: none; }
+  .reveal { opacity: 1; transform: none; }
+  .btn:hover,
+  .btn:active,
+  .card:hover,
+  .chapter-card:hover,
+  .team-card:hover,
+  .step:hover .step-num,
+  .unit:hover,
+  .split-media--card:hover,
+  .footer-col a:hover,
+  .socials a:hover,
+  .hero-dot:hover,
+  .brand:hover b { transform: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
 }
 
 /* ---------- Brand plaque ---------- */
@@ -1072,4 +1099,231 @@ a.card:hover h3 { color: var(--pink-ink); }
   padding: 16px;
   background: var(--paper);
   border-radius: var(--radius);
+}
+
+/* =========================================================
+   Motion and interaction polish
+   Entrance, hover and press feedback. Everything is opt-out
+   through prefers-reduced-motion at the end of this file.
+   ========================================================= */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Header: soft elevation once the page scrolls */
+.site-header { transition: background 0.3s ease, box-shadow 0.3s ease; }
+.site-header.is-scrolled {
+  background: rgba(250, 248, 245, 0.94);
+  box-shadow: 0 10px 30px rgba(31, 42, 38, 0.07);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .site-header.is-scrolled { backdrop-filter: blur(12px); }
+}
+
+/* Wordmark: the 2 gives a small hello on hover */
+.brand b {
+  display: inline-block;
+  line-height: 1;
+  transition: transform 0.5s var(--ease-spring), color 0.3s ease;
+}
+.brand:hover b { transform: scale(1.18) rotate(-5deg); }
+
+/* Nav links: underline slides in from the left */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* Buttons: lift on hover, press in on click */
+.btn {
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+.btn--primary:hover { box-shadow: 0 14px 28px rgba(195, 42, 163, 0.26); }
+.btn--ghost:hover { box-shadow: 0 12px 24px rgba(31, 42, 38, 0.16); }
+.btn--light:hover { box-shadow: 0 12px 24px rgba(31, 42, 38, 0.2); }
+.btn--small:hover { transform: translateY(-1px); }
+
+/* Cards: float, warm border and a walking arrow */
+.card { transition: transform 0.4s var(--ease-out), border-color 0.3s ease; }
+.card:hover { border-top-color: var(--pink-deep); }
+a.card:hover { transform: translateY(-4px); }
+.card h3 { transition: color 0.3s ease; }
+.card-link { display: inline-flex; align-items: center; gap: 7px; }
+.card-link::after {
+  content: "→";
+  transition: transform 0.3s var(--ease-out);
+}
+a.card:hover .card-link::after { transform: translateX(4px); }
+
+/* Photography: gentle zoom inside its frame */
+.hero-photo-frame { overflow: hidden; border-radius: var(--radius-lg); }
+.hero-photo { transition: transform 0.9s var(--ease-out); }
+.hero-art:hover .hero-photo { transform: scale(1.035); }
+
+.hero-dot { transition: transform 0.6s var(--ease-spring); }
+.hero-dot:hover { transform: scale(1.08) rotate(3deg); }
+
+.split-media:not(.split-media--card) {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.split-media img { transition: transform 0.9s var(--ease-out); }
+.split-media:hover img { transform: scale(1.035); }
+.split-media--card {
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.split-media--card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(31, 42, 38, 0.08);
+}
+
+.feature-media {
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 12px);
+}
+.feature-media img { transition: transform 0.9s var(--ease-out); }
+.feature-media:hover img { transform: scale(1.04); }
+
+.quote-photo { transition: transform 0.9s var(--ease-out); }
+.quote-inner:hover .quote-photo { transform: scale(1.02) rotate(-1deg); }
+
+/* Stats, steps and curriculum rows */
+.stat b { transition: color 0.3s ease; }
+.stat:hover b { color: var(--pink-ink); }
+.stat span { transition: color 0.3s ease; }
+.stat:hover span { color: var(--ink-soft); }
+
+.step { transition: border-color 0.3s ease; }
+.step:hover { border-top-color: var(--pink-deep); }
+.step h3 { transition: color 0.3s ease; }
+.step:hover h3 { color: var(--pink-ink); }
+.step-num { transition: transform 0.45s var(--ease-spring), color 0.3s ease; }
+.step:hover .step-num {
+  transform: translateY(-2px) scale(1.12);
+  color: var(--pink-deep);
+}
+
+.unit { transition: transform 0.35s var(--ease-out), border-color 0.3s ease; }
+.unit:hover { transform: translateX(5px); border-top-color: var(--pink-deep); }
+.unit strong { transition: color 0.3s ease; }
+.unit:hover strong { color: var(--pink-ink); }
+
+/* People and chapters */
+.chapter-card,
+.team-card { transition: transform 0.4s var(--ease-out); }
+.chapter-card:hover,
+.team-card:hover { transform: translateY(-5px); }
+.chapter-card img,
+.team-card img,
+.team-card .team-initials {
+  transition: transform 0.5s var(--ease-spring), border-color 0.3s ease,
+    background 0.3s ease;
+}
+.chapter-card:hover img,
+.team-card:hover img { transform: scale(1.05); border-color: var(--pink); }
+.team-card:hover .team-initials { transform: scale(1.05); background: var(--blush); }
+
+/* FAQ: the plus turns into a close mark */
+.faq summary { transition: color 0.25s ease; }
+.faq summary:hover { color: var(--pink-ink); }
+.faq summary::after { transition: transform 0.35s var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details[open] > p { animation: fade 0.45s var(--ease-out) both; }
+
+/* Forms */
+.field label { transition: color 0.25s ease; }
+.field:focus-within label { color: var(--pink-ink); }
+.field input,
+.field textarea { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.field input:focus,
+.field textarea:focus { box-shadow: 0 0 0 4px rgba(195, 42, 163, 0.12); }
+
+/* Footer */
+.footer-col a {
+  display: inline-block;
+  transition: color 0.25s ease, transform 0.25s var(--ease-out);
+}
+.footer-col a:hover { transform: translateX(3px); }
+.socials a {
+  display: inline-block;
+  transition: color 0.25s ease, transform 0.25s var(--ease-spring);
+}
+.socials a:hover { transform: translateY(-2px); }
+
+/* Event rows */
+.event-card { transition: background 0.3s ease; }
+.event-card:hover { background: rgba(244, 230, 229, 0.5); }
+
+/* Mobile menu: icon morphs into a close mark, panel drops in */
+.nav-toggle { transition: border-color 0.25s ease, background 0.25s ease; }
+.nav-toggle:hover { border-color: var(--pink-deep); background: var(--blush); }
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  transition: transform 0.3s var(--ease-out), background 0.3s ease;
+}
+.site-header.is-open .nav-toggle span { background: transparent; }
+.site-header.is-open .nav-toggle span::before {
+  transform: translateY(5px) rotate(45deg);
+}
+.site-header.is-open .nav-toggle span::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+.site-header.is-open .nav { animation: nav-in 0.28s var(--ease-out) both; }
+
+/* Ticker pauses while a pointer rests on it */
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Entrance: hero and page headers arrive in sequence */
+.hero-copy > * { animation: rise 0.8s var(--ease-out) both; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+.hero-art { animation: rise 0.95s var(--ease-out) 0.12s both; }
+.page-head .wrap > * { animation: rise 0.7s var(--ease-out) both; }
+.page-head .wrap > *:nth-child(2) { animation-delay: 0.08s; }
+.page-head .wrap > *:nth-child(3) { animation-delay: 0.16s; }
+
+/* Scroll reveals, marked up by site.js. Uses an animation so it never
+   overrides an element's own hover transitions. */
+.reveal { opacity: 0; }
+.reveal.is-revealed {
+  animation: rise 0.7s var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+/* Page-to-page fade where cross-document view transitions exist */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: fade 0.15s ease reverse both; }
+::view-transition-new(root) { animation: fade 0.25s ease 0.05s both; }
+
+/* Final safety net: motion-free users always see the content */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; }
+  .reveal.is-revealed { animation: none !important; }
 }
