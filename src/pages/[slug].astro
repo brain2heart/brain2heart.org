@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Blocks from "../components/Blocks.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages", ({ id }) => id !== "home");
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <Blocks sections={page.data.sections} />
+</BaseLayout>

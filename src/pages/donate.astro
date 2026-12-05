@@ -1,0 +1,68 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/blocks/PageHead.astro";
+import RichText from "../components/RichText.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
+
+const page = await getEntry("sitePages", "donate");
+if (!page) throw new Error("Missing donate page settings");
+
+const email = "brain2heartorg@gmail.com";
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+
+  <Section>
+    <div class="split" style="align-items: start;">
+      <div>
+        <h2 style="margin-bottom: 20px;">Where your money goes</h2>
+        <ul class="checklist">
+          {page.data.items.map((item) => (
+            <li><strong>{item.title}:</strong> {item.text}</li>
+          ))}
+        </ul>
+        {page.data.note && <RichText content={page.data.note} class="muted donate-note" />}
+      </div>
+
+      <div>
+        {page.data.donateEmbedUrl && (
+          <iframe
+            class="donate-frame"
+            src={page.data.donateEmbedUrl}
+            title="Donate to brain2heart"
+            loading="lazy"
+          ></iframe>
+        )}
+        {page.data.donateUrl && (
+          <p class="form-note">
+            If the form doesn't load, donate directly at <a href={page.data.donateUrl} target="_blank" rel="noopener">{page.data.donateUrl}</a>.
+          </p>
+        )}
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="blush">
+    <SectionHead heading="Other ways to help" />
+    <div class="cards">
+      <a class="card" href="/join/">
+        <h3>Volunteer your skills</h3>
+        <p>Design, write, edit video or lead outreach with our student team.</p>
+        <span class="card-link">Join the team</span>
+      </a>
+      <a class="card" href="/chapters/">
+        <h3>Start a chapter</h3>
+        <p>Bring free mentorship to your school or local library.</p>
+        <span class="card-link">Start a chapter</span>
+      </a>
+      <a class="card" href={`mailto:${email}?subject=Partnership%20with%20brain2heart&body=Hi%20brain2heart%2C%0A%0AI%27d%20like%20to%20explore%20a%20partnership.%0A%0AOrganization%3A%0AContact%3A%0AHow%20we%20could%20help%3A`}>
+        <h3>Partner with us</h3>
+        <p>Schools, libraries and organisations can host our programs.</p>
+        <span class="card-link">Get in touch</span>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

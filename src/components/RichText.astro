@@ -1,0 +1,12 @@
+---
+import { markdownToHtml } from "../lib/markdown";
+
+interface Props {
+  content?: string;
+  class?: string;
+}
+
+const { content, class: className } = Astro.props;
+---
+
+<div class:list={["rich-text", className]} set:html={markdownToHtml(content)} />

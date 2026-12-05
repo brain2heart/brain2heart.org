@@ -1,0 +1,56 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const links = [
+  { href: "/about/", label: "About" },
+  { href: "/mentorship/", label: "Mentorship" },
+  { href: "/chapters/", label: "Chapters" },
+  { href: "/meet/", label: "Team" },
+  { href: "/join/", label: "Join us" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const isCurrent = (href: string) => path === href.replace(/\/+$/, "");
+---
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">brain<b>2</b>heart</a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        {links.map((link) => (
+          <li>
+            <a
+              class="nav-link"
+              href={link.href}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+            >{link.label}</a>
+          </li>
+        ))}
+        <li class="nav-donate">
+          <a
+            class="nav-link"
+            href="/donate/"
+            aria-current={isCurrent("/donate/") ? "page" : undefined}
+          >Donate</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a
+      class="btn btn--primary btn--small header-cta"
+      href="/donate/"
+      aria-current={isCurrent("/donate/") ? "page" : undefined}
+    >Donate</a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Toggle menu"
+      data-nav-toggle
+    ><span></span></button>
+  </div>
+</header>

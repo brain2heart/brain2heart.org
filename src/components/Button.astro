@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  href: string;
+  style?: "primary" | "ghost" | "light" | "link";
+}
+
+const { label, href, style = "primary" } = Astro.props;
+const external = /^https?:\/\//.test(href);
+const className = style === "link" ? "text-link" : `btn btn--${style}`;
+---
+
+<a
+  class={className}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+>{label}</a>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import Section from "../Section.astro";
+import SectionHead from "../SectionHead.astro";
+
+const { heading, intro, tone, id } = Astro.props;
+const chapters = (await getCollection("chapters")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Section tone={tone} id={id}>
+  <SectionHead heading={heading} intro={intro} />
+  <ul class="chapter-grid">
+    {chapters.map((chapter) => (
+      <li class="chapter-card">
+        <img
+          src={chapter.data.photo}
+          alt={chapter.data.photoAlt}
+          loading="lazy"
+        />
+        <strong>{chapter.data.name}</strong>
+        <span>{chapter.data.location} · {chapter.data.type}</span>
+      </li>
+    ))}
+  </ul>
+</Section>

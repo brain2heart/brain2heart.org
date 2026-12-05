@@ -1,0 +1,47 @@
+---
+import ButtonRow from "../ButtonRow.astro";
+import Headline from "../Headline.astro";
+import RichText from "../RichText.astro";
+
+const {
+  heading,
+  lede,
+  image,
+  imageAlt,
+  dotImage,
+  dotAlt,
+  badgeValue,
+  badgeLabel,
+  note,
+  buttons,
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <Headline text={heading} level={1} />
+      <RichText content={lede} class="lede" />
+      <ButtonRow buttons={buttons} />
+      {note && <p class="hero-note">{note}</p>}
+    </div>
+
+    <div class="hero-art">
+      <img class="hero-photo" src={image} alt={imageAlt} />
+      {dotImage && (
+        <img
+          class="hero-dot"
+          src={dotImage}
+          alt={dotAlt ?? ""}
+          aria-hidden="true"
+        />
+      )}
+      {badgeValue && (
+        <div class="hero-badge">
+          <b>{badgeValue}</b>
+          <span>{badgeLabel}</span>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

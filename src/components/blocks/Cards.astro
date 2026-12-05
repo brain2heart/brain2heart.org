@@ -1,0 +1,24 @@
+---
+import Section from "../Section.astro";
+import SectionHead from "../SectionHead.astro";
+
+const { heading, intro, items, tone, id } = Astro.props;
+---
+
+<Section tone={tone} id={id}>
+  <SectionHead heading={heading} intro={intro} />
+  <div class="cards">
+    {items.map((item: { title: string; text: string; href?: string; linkLabel?: string }) => {
+      const CardTag = item.href ? "a" : "div";
+      return (
+        <CardTag class="card" href={item.href}>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          {item.href && item.linkLabel && (
+            <span class="card-link">{item.linkLabel}</span>
+          )}
+        </CardTag>
+      );
+    })}
+  </div>
+</Section>

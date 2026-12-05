@@ -1,0 +1,12 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Blocks from "../components/Blocks.astro";
+
+const page = await getEntry("pages", "home");
+if (!page) throw new Error("Missing home page content");
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <Blocks sections={page.data.sections} />
+</BaseLayout>

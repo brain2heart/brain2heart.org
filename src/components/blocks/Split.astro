@@ -1,0 +1,56 @@
+---
+import BulletList from "../BulletList.astro";
+import ButtonRow from "../ButtonRow.astro";
+import RichText from "../RichText.astro";
+import Section from "../Section.astro";
+
+const {
+  heading,
+  body,
+  bullets,
+  note,
+  buttons,
+  media,
+  mediaAlt,
+  caption,
+  mediaPosition = "right",
+  mediaStyle = "landscape",
+  tone,
+  id,
+} = Astro.props;
+
+const mediaClass =
+  mediaStyle === "portrait"
+    ? "split-media--portrait"
+    : mediaStyle === "landscape"
+      ? "split-media--landscape"
+      : mediaStyle === "card"
+        ? "split-media--card"
+        : "";
+---
+
+<Section tone={tone} id={id}>
+  <div class:list={["split", !media && "split--text-only"]}>
+    {media && mediaPosition === "left" && (
+      <figure class:list={["split-media", mediaClass]}>
+        <img src={media} alt={mediaAlt ?? ""} />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    )}
+
+    <div class="prose">
+      <h2>{heading}</h2>
+      <RichText content={body} />
+      <BulletList items={bullets} />
+      <RichText content={note} />
+      <ButtonRow buttons={buttons} />
+    </div>
+
+    {media && mediaPosition !== "left" && (
+      <figure class:list={["split-media", mediaClass]}>
+        <img src={media} alt={mediaAlt ?? ""} />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    )}
+  </div>
+</Section>

@@ -1,0 +1,23 @@
+---
+import Button from "./Button.astro";
+
+interface ButtonItem {
+  label: string;
+  href: string;
+  style?: "primary" | "ghost" | "light" | "link";
+}
+
+interface Props {
+  buttons?: ButtonItem[];
+}
+
+const { buttons = [] } = Astro.props;
+---
+
+{buttons.length > 0 && (
+  <div class="btn-row">
+    {buttons.map((button) => (
+      <Button {...button} />
+    ))}
+  </div>
+)}

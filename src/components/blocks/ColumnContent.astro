@@ -1,0 +1,14 @@
+---
+import BulletList from "../BulletList.astro";
+import ButtonRow from "../ButtonRow.astro";
+import RichText from "../RichText.astro";
+
+const { heading, body, bullets, buttons, card } = Astro.props;
+---
+
+<div class={card ? "column-card" : "prose"}>
+  {heading && <h3>{heading}</h3>}
+  <RichText content={body} />
+  <BulletList items={bullets} />
+  <ButtonRow buttons={buttons} />
+</div>

@@ -1,0 +1,44 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/blocks/CtaBand.astro";
+import PageHead from "../components/blocks/PageHead.astro";
+import Section from "../components/Section.astro";
+
+const page = await getEntry("sitePages", "faq");
+if (!page) throw new Error("Missing FAQ page settings");
+
+const entries = (await getCollection("faqs")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const faqs = await Promise.all(
+  entries.map(async (entry) => ({
+    data: entry.data,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+
+  <Section>
+    <div class="faq">
+      {faqs.map(({ data, Content }, index) => (
+        <details open={index === 0}>
+          <summary>{data.question}</summary>
+          <Content />
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <CtaBand
+    heading="Contact us"
+    body="Students, parents, teachers and schools: tell us what you need and we'll point you in the right direction."
+    buttons={[
+      { label: "Contact us", href: "/contact/", style: "primary" },
+      { label: "Explore mentorship", href: "/mentorship/", style: "light" },
+    ]}
+  />
+</BaseLayout>

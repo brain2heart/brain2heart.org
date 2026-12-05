@@ -1,0 +1,69 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/blocks/PageHead.astro";
+import RichText from "../components/RichText.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { formatEventDate } from "../lib/text";
+
+const page = await getEntry("sitePages", "events");
+if (!page) throw new Error("Missing events page settings");
+
+const now = new Date();
+const events = (await getCollection("events", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.startDate.valueOf() - b.data.startDate.valueOf(),
+);
+const upcoming = events.filter((event) => event.data.startDate >= now);
+const past = events
+  .filter((event) => event.data.startDate < now)
+  .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf());
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+
+  <Section>
+    <SectionHead heading="Upcoming" />
+    {upcoming.length > 0 ? (
+      <div class="events">
+        {upcoming.map((event) => (
+          <article class="event-card">
+            <div>
+              <h3>{event.data.title}</h3>
+              <p>{event.data.description}</p>
+            </div>
+            <span class="event-meta">
+              {formatEventDate(event.data.startDate)}
+              {event.data.location ? ` · ${event.data.location}` : ""}
+            </span>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        {page.data.note && <RichText content={page.data.note} />}
+      </div>
+    )}
+  </Section>
+
+  {past.length > 0 && (
+    <Section tone="blush">
+      <SectionHead heading="Past events" />
+      <div class="events">
+        {past.map((event) => (
+          <article class="event-card">
+            <div>
+              <h3>{event.data.title}</h3>
+              <p>{event.data.description}</p>
+            </div>
+            <span class="event-meta">
+              {formatEventDate(event.data.startDate)}
+              {event.data.location ? ` · ${event.data.location}` : ""}
+            </span>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )}
+</BaseLayout>

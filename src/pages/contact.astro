@@ -1,0 +1,84 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/blocks/PageHead.astro";
+import RichText from "../components/RichText.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
+
+const page = await getEntry("sitePages", "contact");
+if (!page) throw new Error("Missing contact page settings");
+
+const email = page.data.email ?? "brain2heartorg@gmail.com";
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+
+  <Section>
+    <div class="split" style="align-items: start;">
+      <div>
+        <h2 style="margin-bottom: 20px;">Email us</h2>
+        <p style="font-size: 1.15rem;"><a href={`mailto:${email}`}>{email}</a></p>
+        {page.data.note && <RichText content={page.data.note} class="muted contact-note" />}
+
+        <h3 style="margin: 34px 0 12px; font-size: 1.25rem;">Follow along</h3>
+        <ul class="checklist">
+          <li><a href="https://www.linkedin.com/company/brain2heart/" target="_blank" rel="noopener">LinkedIn</a> for organisation updates</li>
+          <li><a href="http://instagram.com/brain2heartorg" target="_blank" rel="noopener">Instagram</a> for student work and events</li>
+        </ul>
+
+        <h3 style="margin: 34px 0 12px; font-size: 1.25rem;">Mailing list</h3>
+        <p class="muted" style="max-width: 40ch;">Occasional updates about new events, blog posts and mentorship cohorts.</p>
+        <p style="margin-top: 12px;"><a href={`mailto:${email}?subject=Subscribe%20to%20the%20brain2heart%20mailing%20list&body=Please%20add%20me%20to%20the%20brain2heart%20mailing%20list.%0A%0AName%3A%0AEmail%3A`}>Join the mailing list</a></p>
+      </div>
+
+      <div class="form-card">
+        <h2 style="font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 18px;">Send a message</h2>
+        <form action={`mailto:${email}`} method="post" enctype="text/plain">
+          <div class="field-row">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input id="first-name" name="first-name" type="text" autocomplete="given-name" />
+            </div>
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input id="last-name" name="last-name" type="text" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email (required)</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message (required)</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Send message</button>
+          <p class="form-note">This opens your email app with the message filled in. Prefer to write directly? Use <a href={`mailto:${email}`}>{email}</a>.</p>
+        </form>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="blush">
+    <SectionHead heading="Quick links" />
+    <div class="cards">
+      <a class="card" href="/mentorship/">
+        <h3>Join mentorship</h3>
+        <p>Free lessons in health and medicine for middle and high school students.</p>
+        <span class="card-link">Mentorship program</span>
+      </a>
+      <a class="card" href="/chapters/">
+        <h3>Start a chapter</h3>
+        <p>Lead a brain2heart chapter at your school or local library.</p>
+        <span class="card-link">Our chapters</span>
+      </a>
+      <a class="card" href="/partner/">
+        <h3>Partner as a school</h3>
+        <p>Bring our curriculum and mentors to your students at no cost.</p>
+        <span class="card-link">Partner with us</span>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

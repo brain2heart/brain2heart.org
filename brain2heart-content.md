@@ -29,7 +29,7 @@
 
 ### Logo
 
-![brain2heart logo](assets/photos/logo.webp)
+![brain2heart logo](public/assets/photos/logo.webp)
 
 Serif lowercase "brain" and "heart" in hot pink, split by an oversized, ornate ampersand-style numeral **2**. Soft pink glow behind the mark. Reads elegant and editorial rather than clinical.
 
@@ -109,7 +109,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 
 ### Founder quote
 
-![Group photo of brain2heart students holding handmade signs](assets/photos/group.webp)
+![Group photo of brain2heart students holding handmade signs](public/assets/photos/group.webp)
 
 > "As someone who found it difficult to learn about health and medicine due to the scarcity of accessible resources, I wish to help students overcome the challenges they may encounter when trying to acquire knowledge about health and medicine, especially due to the limited availability of free learning resources."
 >
@@ -142,7 +142,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 >
 > We strive to make a long lasting impact on the growing influence of the health industry across the country, while fostering a close-knit community within students that have a spike for various passions.
 
-![Students in a science classroom](assets/photos/class.webp)
+![Students in a science classroom](public/assets/photos/class.webp)
 
 ### Our mission
 
@@ -157,7 +157,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 - 3 local chapters in New York, Pittsburgh, and Memphis
 - Organized fundraisers for skin cancer and lung cancer
 
-![Students making holiday crafts at a long table](assets/photos/crafts.webp)
+![Students making holiday crafts at a long table](public/assets/photos/crafts.webp)
 
 *The "3 local chapters" line is stale — the Chapters page lists 11 locations, including Alexandria, Egypt.*
 
@@ -173,7 +173,7 @@ CTA: **More Information** → `/placeholder` *(broken)*
 >
 > Our mentors are mainly knowledgeable students that have taken college-level courses and will conduct weekly sessions with mentees via Zoom while providing a safe and interactive learning environment. Our program is completely free of cost to all participants as we put the educational opportunities of today's youth as the foundation point of Brain2Heart.
 
-![Zoom slide titled "Chemical Equations" with a mentor on camera](assets/photos/lesson.png)
+![Zoom slide titled "Chemical Equations" with a mentor on camera](public/assets/photos/lesson.png)
 
 ### Program details
 
@@ -263,19 +263,19 @@ City-skyline photography, one per chapter, displayed as circular crops:
 
 | Chapter | File |
 |---|---|
-| Pittsburgh | `assets/photos/pittsburgh.webp` |
-| Memphis | `assets/photos/memphis.webp` |
-| San Diego | `assets/photos/san-diego.webp` |
-| Brevard County | `assets/photos/brevard-county.webp` |
-| Long Island | `assets/photos/long-island.webp` |
-| Chicago | `assets/photos/chicago.webp` |
-| Waynesville | `assets/photos/waynesville.webp` |
-| South Brunswick | `assets/photos/south-brunswick.webp` |
-| Alexandria | `assets/photos/alexandria.webp` |
-| Warrensburg | `assets/photos/warrensburg.webp` |
-| Rochester | `assets/photos/rochester.webp` |
+| Pittsburgh | `public/assets/photos/pittsburgh.webp` |
+| Memphis | `public/assets/photos/memphis.webp` |
+| San Diego | `public/assets/photos/san-diego.webp` |
+| Brevard County | `public/assets/photos/brevard-county.webp` |
+| Long Island | `public/assets/photos/long-island.webp` |
+| Chicago | `public/assets/photos/chicago.webp` |
+| Waynesville | `public/assets/photos/waynesville.webp` |
+| South Brunswick | `public/assets/photos/south-brunswick.webp` |
+| Alexandria | `public/assets/photos/alexandria.webp` |
+| Warrensburg | `public/assets/photos/warrensburg.webp` |
+| Rochester | `public/assets/photos/rochester.webp` |
 
-![Pittsburgh skyline at dusk](assets/photos/pittsburgh.webp)
+![Pittsburgh skyline at dusk](public/assets/photos/pittsburgh.webp)
 
 ---
 
@@ -474,7 +474,7 @@ The page exists and is in the main nav, but the served HTML contains **no post t
 
 ## 15. Asset library
 
-All originals were downloaded from `https://brain2heart.org/_next/static/media/` and are stored in `assets/photos/`.
+All originals were downloaded from `https://brain2heart.org/_next/static/media/` and are stored in `public/assets/photos/`.
 
 | File | What it shows |
 |---|---|
@@ -491,13 +491,13 @@ All originals were downloaded from `https://brain2heart.org/_next/static/media/`
 
 ### Key photos
 
-![Anatomical brain model](assets/photos/brain-model.webp)
+![Anatomical brain model](public/assets/photos/brain-model.webp)
 
-![Students making crafts](assets/photos/crafts-2.png)
+![Students making crafts](public/assets/photos/crafts-2.png)
 
-![Zoom lesson on chemical equations](assets/photos/lesson.png)
+![Zoom lesson on chemical equations](public/assets/photos/lesson.png)
 
-![Stiftung Entrepreneurship logo](assets/photos/stiftung.webp)
+![Stiftung Entrepreneurship logo](public/assets/photos/stiftung.webp)
 
 ---
 

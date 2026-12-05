@@ -1,0 +1,20 @@
+---
+import ButtonRow from "../ButtonRow.astro";
+import RichText from "../RichText.astro";
+import Section from "../Section.astro";
+
+const { heading, body, image, imageAlt, buttons, tone, id } = Astro.props;
+---
+
+<Section tight tone={tone} id={id}>
+  <div class="feature">
+    <div class="feature-media">
+      <img src={image} alt={imageAlt} />
+    </div>
+    <div class="feature-copy">
+      <h2>{heading}</h2>
+      <RichText content={body} />
+      <ButtonRow buttons={buttons} />
+    </div>
+  </div>
+</Section>

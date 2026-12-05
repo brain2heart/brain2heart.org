@@ -1,0 +1,22 @@
+---
+import { headingLines } from "../lib/text";
+
+interface Props {
+  text: string;
+  level?: 1 | 2 | 3 | 4;
+  class?: string;
+}
+
+const { text, level = 1, class: className } = Astro.props;
+const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4";
+const lines = headingLines(text);
+---
+
+<Tag class={className}>
+  {lines.map((line, index) => (
+    <>
+      {line}
+      {index < lines.length - 1 && <br />}
+    </>
+  ))}
+</Tag>

@@ -1,0 +1,79 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/blocks/CtaBand.astro";
+import PageHead from "../components/blocks/PageHead.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
+
+const page = await getEntry("sitePages", "meet");
+if (!page) throw new Error("Missing team page settings");
+
+const team = (await getCollection("team")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const executive = team.filter((person) => person.data.group === "executive");
+const regional = team.filter((person) => person.data.group === "regional");
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+
+  <Section>
+    <SectionHead heading="Executive board" />
+    <ul class="team-grid">
+      {executive.map((person) => (
+        <li class="team-card">
+          {person.data.photo ? (
+            <img
+              src={person.data.photo}
+              alt={person.data.photoAlt ?? person.data.name}
+              loading="lazy"
+            />
+          ) : (
+            <span class="team-initials" aria-hidden="true">
+              {person.data.initials}
+            </span>
+          )}
+          <strong>{person.data.name}</strong>
+          <span>{person.data.role}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="blush">
+    <SectionHead
+      heading="Regional directors"
+      intro="Directors run local mentorship sessions, partner with schools and libraries, and support their chapter's mentors."
+    />
+    <ul class="team-grid">
+      {regional.map((person) => (
+        <li class="team-card">
+          {person.data.photo ? (
+            <img
+              src={person.data.photo}
+              alt={person.data.photoAlt ?? person.data.name}
+              loading="lazy"
+            />
+          ) : (
+            <span class="team-initials" aria-hidden="true">
+              {person.data.initials}
+            </span>
+          )}
+          <strong>{person.data.name}</strong>
+          <span>{person.data.role}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand
+    heading="Join the team"
+    body="Design, writing, outreach and video: all departments are open to students, and every hour counts toward volunteering."
+    buttons={[
+      { label: "Join our team", href: "/join/", style: "primary" },
+      { label: "Get in touch", href: "/contact/", style: "light" },
+    ]}
+  />
+</BaseLayout>

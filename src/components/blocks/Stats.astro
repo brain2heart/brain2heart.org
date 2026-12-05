@@ -1,0 +1,36 @@
+---
+import BulletList from "../BulletList.astro";
+import Section from "../Section.astro";
+import SectionHead from "../SectionHead.astro";
+
+const { heading, intro, items, listHeading, bullets, aside, tone, id } = Astro.props;
+const hasFollow = bullets.length > 0 || aside;
+---
+
+<Section tone={tone} id={id}>
+  <SectionHead heading={heading} intro={intro} />
+
+  <div class="stats">
+    {items.map((item: { value: string; label: string }) => (
+      <div class="stat">
+        <b>{item.value}</b>
+        <span>{item.label}</span>
+      </div>
+    ))}
+  </div>
+
+  {hasFollow && (
+    <div class:list={["split", "stats-follow", !aside && "stats-follow--single"]}>
+      <div>
+        {listHeading && <h3>{listHeading}</h3>}
+        <BulletList items={bullets} />
+      </div>
+      {aside && (
+        <div class="stats-aside">
+          <img src={aside.image} alt={aside.alt} />
+          <p>{aside.caption}</p>
+        </div>
+      )}
+    </div>
+  )}
+</Section>

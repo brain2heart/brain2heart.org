@@ -1,0 +1,11 @@
+---
+import Section from "../Section.astro";
+
+const { image, alt } = Astro.props;
+---
+
+<Section tight>
+  <div class="brand-plaque">
+    <img src={image} alt={alt} />
+  </div>
+</Section>

@@ -1,0 +1,25 @@
+---
+interface BulletItem {
+  title?: string;
+  text: string;
+}
+
+interface Props {
+  items?: BulletItem[];
+}
+
+const { items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul class="checklist">
+    {items.map((item) => (
+      <li>
+        {item.title && (
+          <strong>{item.title}{item.text ? ":" : ""}</strong>
+        )}
+        {item.text && <> {item.text}</>}
+      </li>
+    ))}
+  </ul>
+)}

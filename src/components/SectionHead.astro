@@ -1,0 +1,17 @@
+---
+import RichText from "./RichText.astro";
+
+interface Props {
+  heading: string;
+  intro?: string;
+}
+
+const { heading, intro } = Astro.props;
+---
+
+<div class="section-head">
+  <div>
+    <h2>{heading}</h2>
+  </div>
+  {intro && <RichText content={intro} class="section-intro" />}
+</div>

@@ -1,0 +1,17 @@
+---
+import ButtonRow from "../ButtonRow.astro";
+import Section from "../Section.astro";
+import SectionHead from "../SectionHead.astro";
+
+const { heading, intro, items, buttons, tone, id } = Astro.props;
+---
+
+<Section tone={tone} id={id}>
+  <SectionHead heading={heading} intro={intro} />
+  <ol class="units">
+    {items.map((item: string) => (
+      <li class="unit"><strong>{item}</strong></li>
+    ))}
+  </ol>
+  <ButtonRow buttons={buttons} />
+</Section>

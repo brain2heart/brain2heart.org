@@ -1,0 +1,638 @@
+media:
+  input: public/assets/photos
+  output: /assets/photos
+  rename: safe
+  categories: [image]
+
+content:
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title, description]
+    operations:
+      create: false
+      delete: false
+      rename: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: sections
+        label: Page sections
+        type: block
+        list:
+          collapsible: true
+        blockKey: type
+        blocks:
+          - name: hero
+            label: Homepage hero
+            fields:
+              - name: heading
+                label: Heading (one line per line break)
+                type: text
+                required: true
+              - name: lede
+                label: Intro text
+                type: rich-text
+              - name: image
+                type: image
+                required: true
+              - name: imageAlt
+                label: Image description
+                type: string
+                required: true
+              - name: dotImage
+                label: Small circular image
+                type: image
+              - name: dotAlt
+                label: Small image description
+                type: string
+              - name: badgeValue
+                label: Badge number
+                type: string
+              - name: badgeLabel
+                label: Badge label
+                type: string
+              - name: note
+                type: string
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+          - name: pageHead
+            label: Page header
+            fields:
+              - name: heading
+                label: Heading (one line per line break)
+                type: text
+                required: true
+              - name: lede
+                label: Intro text
+                type: rich-text
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+          - name: marquee
+            label: Scrolling text strip
+            fields:
+              - name: items
+                label: Phrases
+                type: string
+                list: true
+                required: true
+          - name: cards
+            label: Card grid
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: intro
+                type: text
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+              - name: items
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    type: string
+                    required: true
+                  - name: text
+                    type: text
+                  - name: href
+                    type: string
+                  - name: linkLabel
+                    type: string
+          - name: split
+            label: Text and image
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: body
+                type: rich-text
+              - name: bullets
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    type: string
+                  - name: text
+                    type: text
+              - name: note
+                label: Closing note
+                type: rich-text
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+              - name: media
+                label: Image
+                type: image
+              - name: mediaAlt
+                label: Image description
+                type: string
+              - name: caption
+                type: string
+              - name: mediaPosition
+                label: Image position
+                type: select
+                options:
+                  values: [right, left]
+              - name: mediaStyle
+                label: Image shape
+                type: select
+                options:
+                  values: [landscape, portrait, card, plain]
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+              - name: id
+                label: Anchor name
+                type: string
+          - name: columns
+            label: Mixed text columns
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: intro
+                type: text
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+              - name: columns
+                type: object
+                list: true
+                fields:
+                  - name: heading
+                    type: string
+                  - name: body
+                    type: rich-text
+                  - name: bullets
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        type: string
+                      - name: text
+                        type: text
+                  - name: buttons
+                    type: object
+                    list: true
+                    fields:
+                      - name: label
+                        type: string
+                        required: true
+                      - name: href
+                        type: string
+                        required: true
+                      - name: style
+                        type: select
+                        options:
+                          values: [primary, ghost, light, link]
+                  - name: card
+                    label: Show this column as a card
+                    type: boolean
+          - name: quote
+            label: Quote
+            fields:
+              - name: quote
+                type: text
+                required: true
+              - name: attribution
+                type: string
+                required: true
+              - name: image
+                type: image
+                required: true
+              - name: imageAlt
+                label: Image description
+                type: string
+                required: true
+          - name: stats
+            label: Impact numbers
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: intro
+                type: text
+              - name: items
+                type: object
+                list: true
+                fields:
+                  - name: value
+                    type: string
+                    required: true
+                  - name: label
+                    type: string
+                    required: true
+              - name: listHeading
+                type: string
+              - name: bullets
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    type: string
+                  - name: text
+                    type: text
+              - name: aside
+                label: Small logo card
+                type: object
+                fields:
+                  - name: image
+                    type: image
+                  - name: alt
+                    type: string
+                  - name: caption
+                    type: text
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+              - name: id
+                label: Anchor name
+                type: string
+          - name: feature
+            label: Full-width feature
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: body
+                type: rich-text
+              - name: image
+                type: image
+                required: true
+              - name: imageAlt
+                label: Image description
+                type: string
+                required: true
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+          - name: steps
+            label: Numbered steps
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: intro
+                type: text
+              - name: body
+                type: rich-text
+              - name: items
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    type: string
+                    required: true
+                  - name: text
+                    type: text
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+              - name: id
+                label: Anchor name
+                type: string
+          - name: units
+            label: Curriculum units
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: intro
+                type: text
+              - name: items
+                type: string
+                list: true
+                required: true
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+          - name: chapterGrid
+            label: Chapter directory
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: intro
+                type: text
+              - name: tone
+                type: select
+                options:
+                  values: [sand, blush, stone]
+          - name: brandPlaque
+            label: Logo plaque
+            fields:
+              - name: image
+                type: image
+                required: true
+              - name: alt
+                type: string
+                required: true
+          - name: ctaBand
+            label: Dark call to action
+            fields:
+              - name: heading
+                type: string
+                required: true
+              - name: body
+                type: text
+              - name: buttons
+                type: object
+                list: true
+                required: true
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: href
+                    type: string
+                    required: true
+                  - name: style
+                    type: select
+                    options:
+                      values: [primary, ghost, light, link]
+
+  - name: site-pages
+    label: Fixed page copy
+    type: collection
+    path: src/content/fixed-pages
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title]
+    operations:
+      create: false
+      delete: false
+      rename: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: heading
+        label: Page heading (one line per line break)
+        type: text
+        required: true
+      - name: lede
+        label: Intro text
+        type: rich-text
+      - name: email
+        label: Contact email
+        type: string
+      - name: note
+        label: Supporting note
+        type: rich-text
+      - name: items
+        label: Donation breakdown
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: text
+      - name: donateEmbedUrl
+        label: Donation form embed URL
+        type: string
+      - name: donateUrl
+        label: Donation page fallback URL
+        type: string
+
+  - name: team
+    label: Team
+    type: collection
+    path: src/content/team
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: name
+      fields: [name, role, group]
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: role
+        type: string
+        required: true
+      - name: group
+        type: select
+        required: true
+        options:
+          values:
+            - name: executive
+              label: Executive board
+            - name: regional
+              label: Regional directors
+      - name: photo
+        type: image
+      - name: photoAlt
+        label: Photo description
+        type: string
+      - name: initials
+        label: Initials (used when there is no photo)
+        type: string
+      - name: order
+        type: number
+        required: true
+
+  - name: chapters
+    label: Chapters
+    type: collection
+    path: src/content/chapters
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: name
+      fields: [name, location, type]
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: location
+        label: State or country
+        type: string
+        required: true
+      - name: type
+        label: Chapter type
+        type: string
+        required: true
+      - name: photo
+        type: image
+        required: true
+      - name: photoAlt
+        label: Photo description
+        type: string
+        required: true
+      - name: order
+        type: number
+        required: true
+
+  - name: faqs
+    label: FAQs
+    type: collection
+    path: src/content/faqs
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: question
+      fields: [question, order]
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: question
+        type: string
+        required: true
+      - name: order
+        type: number
+        required: true
+      - name: body
+        label: Answer
+        type: rich-text
+        required: true
+
+  - name: events
+    label: Events
+    type: collection
+    path: src/content/events
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title, startDate, location]
+      sort: [startDate]
+      default:
+        sort: startDate
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+      - name: startDate
+        label: Start date
+        type: date
+        required: true
+      - name: endDate
+        label: End date
+        type: date
+      - name: location
+        type: string
+      - name: registrationUrl
+        label: Registration link
+        type: string
+      - name: draft
+        label: Hide this event
+        type: boolean

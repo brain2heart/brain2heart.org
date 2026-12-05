@@ -1,0 +1,18 @@
+---
+const { items } = Astro.props;
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {items.map((item: string) => (
+          <>
+            <span>{item}</span>
+            <i>•</i>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
