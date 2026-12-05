@@ -209,6 +209,7 @@ p:last-child { margin-bottom: 0; }
 .header-cta { flex-shrink: 0; }
 
 .nav-donate { display: none; }
+.nav-backdrop { display: none; }
 
 .nav-toggle {
   display: none;
@@ -1086,26 +1087,86 @@ a.card:hover h3 { color: var(--pink-ink); }
 }
 
 @media (max-width: 900px) {
-  .nav-toggle { display: inline-flex; }
+  body.nav-open { overflow: hidden; }
+
+  .nav-toggle {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+  }
   .header-cta { display: none; }
 
   .nav {
     position: fixed;
-    top: 84px;
-    left: 16px;
-    right: 16px;
+    top: 88px;
+    left: 12px;
+    right: 12px;
+    z-index: 2;
     display: none;
-    padding: 16px;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 10px 14px 16px;
+    padding: 10px 14px max(16px, env(safe-area-inset-bottom));
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(31, 42, 38, 0.16);
   }
   .site-header.is-open .nav { display: block; }
-  .nav-list { flex-direction: column; align-items: stretch; gap: 2px; }
-  .nav-link { padding: 12px 14px; border-radius: 10px; font-size: 15px; }
-  .nav-donate { display: block; }
-  .nav-donate .nav-link { color: var(--pink-ink); font-weight: 600; }
-  .nav-link[aria-current="page"] { background: var(--blush); border-bottom-color: transparent; }
+
+  .nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 76px 0 0;
+    z-index: 1;
+    background: rgba(31, 42, 38, 0.28);
+    backdrop-filter: blur(2px);
+    animation: fade 0.25s ease both;
+  }
+  .site-header.is-open .nav-backdrop { display: block; }
+
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-list li { border-bottom: 1px solid var(--line); }
+  .nav-list li:last-child { border-bottom: 0; }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 15px 8px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .nav-link[aria-current="page"] {
+    padding-inline: 12px;
+    background: var(--blush);
+    color: var(--pink-ink);
+  }
+
+  .nav-donate {
+    display: block;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-donate .nav-link {
+    justify-content: center;
+    padding: 14px 18px;
+    border-radius: 999px;
+    background: var(--pink-deep);
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-donate .nav-link:hover { background: var(--pink-ink); color: #fff; }
+  .nav-donate .nav-link[aria-current="page"] {
+    background: var(--pink-ink);
+    color: #fff;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1394,4 +1455,25 @@ a.card:hover .card-link::after { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1 !important; }
   .reveal.is-revealed { animation: none !important; }
+}
+
+/* Mobile rows use an arrow instead of the desktop underline. This lives
+   after the underline rules so the arrow wins at narrow widths. */
+@media (max-width: 900px) {
+  .nav .nav-link::after {
+    content: "→";
+    position: static;
+    height: auto;
+    background: none;
+    font-size: 15px;
+    opacity: 0.4;
+    transform: none;
+  }
+  .nav .nav-link:hover::after,
+  .nav .nav-link[aria-current="page"]::after,
+  .nav .nav-link:focus-visible::after {
+    opacity: 0.85;
+    transform: none;
+  }
+  .nav .nav-donate .nav-link::after { display: none; }
 }

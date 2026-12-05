@@ -40,6 +40,8 @@ const isCurrent = (href: string) => path === href.replace(/\/+$/, "");
       </ul>
     </nav>
 
+    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
     <a
       class="btn btn--primary btn--small header-cta"
       href="/donate/"
@@ -50,7 +52,7 @@ const isCurrent = (href: string) => path === href.replace(/\/+$/, "");
       type="button"
       aria-expanded="false"
       aria-controls="site-nav"
-      aria-label="Toggle menu"
+      aria-label="Open menu"
       data-nav-toggle
     ><span></span></button>
   </div>

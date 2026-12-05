@@ -7,25 +7,62 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function closeNav() {
+  var nav = document.getElementById("site-nav");
+  var backdrop = document.querySelector("[data-nav-backdrop]");
+
+  function setNav(open, restoreFocus) {
     if (!header || !toggle) return;
-    header.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
+    header.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+    if (open) {
+      var firstLink = nav && nav.querySelector("a");
+      if (firstLink) firstLink.focus({ preventScroll: true });
+    } else if (restoreFocus) {
+      toggle.focus({ preventScroll: true });
+    }
+  }
+
+  function closeNav(restoreFocus) {
+    setNav(false, restoreFocus);
   }
 
   if (toggle && header) {
     toggle.addEventListener("click", function () {
-      var open = header.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      setNav(!header.classList.contains("is-open"), false);
     });
 
     document.querySelectorAll(".nav a").forEach(function (link) {
-      link.addEventListener("click", closeNav);
+      link.addEventListener("click", function () {
+        closeNav(false);
+      });
     });
 
+    if (backdrop) {
+      backdrop.addEventListener("click", function () {
+        closeNav(true);
+      });
+    }
+
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeNav();
+      if (event.key === "Escape" && header.classList.contains("is-open")) {
+        closeNav(true);
+      }
     });
+
+    if (window.matchMedia) {
+      var desktop = window.matchMedia("(min-width: 901px)");
+      var onDesktopChange = function (event) {
+        if (event.matches) closeNav(false);
+      };
+      if (desktop.addEventListener) {
+        desktop.addEventListener("change", onDesktopChange);
+      } else {
+        desktop.addListener(onDesktopChange);
+      }
+    }
   }
 
   if (header) {
