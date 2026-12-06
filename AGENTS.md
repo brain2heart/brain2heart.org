@@ -94,6 +94,13 @@ Admin routes:
   with `src/components/Photo.astro`: it maps those paths through
   `src/lib/photos.ts` to Astro's `<Image>`, so the build emits hashed,
   immutably cached copies under `/_astro/`. A plain `<img>` loses that cache.
+- Photos owned by a **collection** entry (team, chapters) live in a per-entry
+  folder, `public/assets/photos/<entry-slug>/<file>`, and the field value is
+  `/assets/photos/<entry-slug>/<file>`. Keystatic's image field always appends
+  the entry slug to its `directory` (`directory/<slug>/<file>`); a flat file
+  there cannot be loaded by the editor. Photos used by page MDX or singletons
+  have no entry slug, so they stay flat: `public/assets/photos/<file>` with
+  `/assets/photos/<file>`.
 - SEO metadata lives in `src/layouts/BaseLayout.astro` (canonical, Open Graph,
   Twitter, Organization/WebSite JSON-LD). Page-specific JSON-LD is passed via
   the `jsonLd` prop. `@astrojs/sitemap` generates `sitemap-index.xml`;
@@ -197,7 +204,14 @@ Rules of thumb:
 6. **Cloud preview returns a host error**: bind to `0.0.0.0` (the npm scripts
    do) and set `ASTRO_ALLOWED_HOSTS` to the exact preview hostname. A 403 host
    rejection is not a working preview.
-7. **Verify a CMS change**: load every page editor above, confirm no
+7. **Save fails with `[GraphQL] A path was requested for deletion which does
+   not exist as of commit oid ...`** (GitHub mode): the editor loaded an asset
+   file that is not where the image field expects it, so the save includes a
+   deletion for a path that has never existed. For a collection image field,
+   check that the `photo:` value is `/assets/photos/<entry-slug>/<file>` and
+   that the file exists at `public/assets/photos/<entry-slug>/<file>`. A flat
+   file with a slug-less value causes this on every save of that entry.
+8. **Verify a CMS change**: load every page editor above, confirm no
    `Field validation failed` text, open at least one nested component (for
    example Hero, Numbered steps or Button) and check its fields, then run
    `npm run build`. A save round-trip should be tested on one page with a

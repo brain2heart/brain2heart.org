@@ -1,9 +1,11 @@
 import type { ImageMetadata } from "astro";
 
 // Keystatic manages the photos in public/assets/photos and content files
-// reference them as /assets/photos/<name>. Importing them through Vite gives
-// each one a content-hashed URL under /_astro (served with a one-year
-// immutable cache) plus its real width and height for <Image>.
+// reference them as /assets/photos/<name> (page images) or
+// /assets/photos/<entry-slug>/<name> (collection entries, which is the layout
+// Keystatic's image field expects). Importing them through Vite gives each one
+// a content-hashed URL under /_astro (served with a one-year immutable cache)
+// plus its real width and height for <Image>.
 const imported = import.meta.glob<ImageMetadata>(
   "/public/assets/photos/**/*.{webp,png,jpg,jpeg,avif}",
   { eager: true, import: "default" },
