@@ -3,6 +3,11 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+// Same URLs Vite emits for the @font-face rules in fonts.css. Preloading
+// them starts the download with the HTML instead of after the CSS parses,
+// which keeps the first uncached visit from flashing fallback type.
+import outfitFont from "../assets/fonts/outfit-300.woff2?url";
+import cormorantFont from "../assets/fonts/cormorant-400.woff2?url";
 
 type StructuredData = Record<string, unknown>;
 
@@ -66,6 +71,20 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={outfitFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={cormorantFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
