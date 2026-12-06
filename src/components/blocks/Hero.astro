@@ -1,6 +1,7 @@
 ---
 import ButtonRow from "../ButtonRow.astro";
 import Headline from "../Headline.astro";
+import Photo from "../Photo.astro";
 import RichText from "../RichText.astro";
 
 const {
@@ -29,10 +30,10 @@ const {
 
     <div class="hero-art">
       <div class="hero-photo-frame">
-        <img class="hero-photo" src={image} alt={imageAlt} />
+        <Photo class="hero-photo" src={image} alt={imageAlt} priority />
       </div>
       {dotImage && (
-        <img
+        <Photo
           class="hero-dot"
           src={dotImage}
           alt={dotAlt ?? ""}

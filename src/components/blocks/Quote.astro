@@ -1,10 +1,12 @@
 ---
+import Photo from "../Photo.astro";
+
 const { quote, attribution, image, imageAlt } = Astro.props;
 ---
 
 <section class="quote">
   <div class="wrap quote-inner">
-    <img class="quote-photo" src={image} alt={imageAlt} />
+    <Photo class="quote-photo" src={image} alt={imageAlt} />
     <div>
       <blockquote>{quote}</blockquote>
       <cite>{attribution}</cite>

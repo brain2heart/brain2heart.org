@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+import { getPhoto } from "../lib/photos";
+
+// Content photos are referenced by public URL. When the file is one of the
+// managed photos, render Astro's <Image> so the build emits a hashed,
+// immutably cached copy; otherwise fall back to a plain <img>.
+const { src, alt = "", ...attributes } = Astro.props;
+const photo = getPhoto(src);
+---
+
+{photo ? (
+  <Image src={photo} alt={alt} {...attributes} />
+) : (
+  <img src={src} alt={alt} {...attributes} />
+)}

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Photo from "../Photo.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
@@ -14,7 +15,7 @@ const chapters = (await getCollection("chapters")).sort(
   <ul class="chapter-grid">
     {chapters.map((chapter) => (
       <li class="chapter-card">
-        <img
+        <Photo
           src={chapter.data.photo}
           alt={chapter.data.photoAlt}
           loading="lazy"

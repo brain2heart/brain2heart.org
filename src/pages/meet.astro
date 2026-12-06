@@ -3,6 +3,7 @@ import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/blocks/CtaBand.astro";
 import PageHead from "../components/blocks/PageHead.astro";
+import Photo from "../components/Photo.astro";
 import Section from "../components/Section.astro";
 import SectionHead from "../components/SectionHead.astro";
 
@@ -25,7 +26,7 @@ const regional = team.filter((person) => person.data.group === "regional");
       {executive.map((person) => (
         <li class="team-card">
           {person.data.photo ? (
-            <img
+            <Photo
               src={person.data.photo}
               alt={person.data.photoAlt ?? person.data.name}
               loading="lazy"
@@ -51,7 +52,7 @@ const regional = team.filter((person) => person.data.group === "regional");
       {regional.map((person) => (
         <li class="team-card">
           {person.data.photo ? (
-            <img
+            <Photo
               src={person.data.photo}
               alt={person.data.photoAlt ?? person.data.name}
               loading="lazy"

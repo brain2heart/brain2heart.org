@@ -1,5 +1,6 @@
 ---
 import BulletList from "../BulletList.astro";
+import Photo from "../Photo.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
@@ -73,7 +74,7 @@ const hasFollow = bulletItems.length > 0 || Boolean(statsAside);
       </div>
       {statsAside?.image && (
         <div class="stats-aside">
-          <img src={statsAside.image} alt={statsAside.alt} />
+          <Photo src={statsAside.image} alt={statsAside.alt} />
           <p>{statsAside.caption}</p>
         </div>
       )}

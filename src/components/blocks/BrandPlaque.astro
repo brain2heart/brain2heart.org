@@ -1,4 +1,5 @@
 ---
+import Photo from "../Photo.astro";
 import Section from "../Section.astro";
 
 const { image, alt } = Astro.props;
@@ -6,6 +7,6 @@ const { image, alt } = Astro.props;
 
 <Section tight>
   <div class="brand-plaque">
-    <img src={image} alt={alt} />
+    <Photo src={image} alt={alt} />
   </div>
 </Section>

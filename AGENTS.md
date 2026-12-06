@@ -90,7 +90,10 @@ Admin routes:
   to Astro in `src/components/mdx.ts`, and implemented under
   `src/components/blocks/` and `src/components/content/`.
 - Images use `public/assets/photos` and `/assets/photos/...` paths. Use the
-  Keystatic image fields; do not hotlink external images.
+  Keystatic image fields; do not hotlink external images. Render content photos
+  with `src/components/Photo.astro`: it maps those paths through
+  `src/lib/photos.ts` to Astro's `<Image>`, so the build emits hashed,
+  immutably cached copies under `/_astro/`. A plain `<img>` loses that cache.
 - SEO metadata lives in `src/layouts/BaseLayout.astro` (canonical, Open Graph,
   Twitter, Organization/WebSite JSON-LD). Page-specific JSON-LD is passed via
   the `jsonLd` prop. `@astrojs/sitemap` generates `sitemap-index.xml`;

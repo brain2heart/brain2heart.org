@@ -1,6 +1,7 @@
 ---
 import BulletList from "../BulletList.astro";
 import ButtonRow from "../ButtonRow.astro";
+import Photo from "../Photo.astro";
 import RichText from "../RichText.astro";
 import Section from "../Section.astro";
 
@@ -33,7 +34,7 @@ const mediaClass =
   <div class:list={["split", !media && "split--text-only"]}>
     {media && mediaPosition === "left" && (
       <figure class:list={["split-media", mediaClass]}>
-        <img src={media} alt={mediaAlt ?? ""} />
+        <Photo src={media} alt={mediaAlt ?? ""} />
         {caption && <figcaption>{caption}</figcaption>}
       </figure>
     )}
@@ -51,7 +52,7 @@ const mediaClass =
 
     {media && mediaPosition !== "left" && (
       <figure class:list={["split-media", mediaClass]}>
-        <img src={media} alt={mediaAlt ?? ""} />
+        <Photo src={media} alt={mediaAlt ?? ""} />
         {caption && <figcaption>{caption}</figcaption>}
       </figure>
     )}
