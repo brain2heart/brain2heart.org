@@ -4,6 +4,13 @@ import Photo from "../Photo.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
+interface Props {
+  heading: string;
+  intro?: string;
+  tone?: "sand" | "blush" | "stone";
+  id?: string;
+}
+
 const { heading, intro, tone, id } = Astro.props;
 const chapters = (await getCollection("chapters")).sort(
   (a, b) => a.data.order - b.data.order,

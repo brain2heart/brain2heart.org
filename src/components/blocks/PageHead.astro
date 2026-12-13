@@ -2,6 +2,13 @@
 import ButtonRow from "../ButtonRow.astro";
 import Headline from "../Headline.astro";
 import RichText from "../RichText.astro";
+import type { ButtonItem } from "../../lib/links";
+
+interface Props {
+  heading: string;
+  lede: string;
+  buttons?: ButtonItem[];
+}
 
 const { heading, lede, buttons = [] } = Astro.props;
 ---

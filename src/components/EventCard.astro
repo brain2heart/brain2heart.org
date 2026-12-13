@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatEventDateRange } from "../lib/text";
+
+interface Props {
+  event: CollectionEntry<"events">;
+  showRegister?: boolean;
+}
+
+const { event, showRegister = false } = Astro.props;
+---
+
+<article class="event-card">
+  <div>
+    <h3>
+      <a href={`/events/${event.id}/`}>{event.data.title}</a>
+    </h3>
+    <p>{event.data.description}</p>
+    {showRegister && event.data.registrationUrl && (
+      <a
+        class="text-link event-register"
+        href={event.data.registrationUrl}
+        target="_blank"
+        rel="noopener"
+      >
+        Register <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+  <span class="event-meta">
+    {formatEventDateRange(event.data.startDate, event.data.endDate)}
+    {event.data.location ? ` · ${event.data.location}` : ""}
+  </span>
+</article>

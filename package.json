@@ -9,6 +9,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "cms": "astro dev --host 0.0.0.0",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview --host 0.0.0.0"
   },
   "dependencies": {
@@ -21,6 +22,12 @@
     "astro": "^7.4.14",
     "marked": "^18.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "^6.0.3"
   }
 }

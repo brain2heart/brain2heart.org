@@ -1,5 +1,12 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
 import { contentComponents } from "./src/lib/content-components";
+import {
+  image,
+  multiline,
+  optionalMultiline,
+  optionalText,
+  text,
+} from "./src/lib/keystatic-fields";
 
 /**
  * Keystatic runs in GitHub mode on Vercel: editors sign in with a GitHub
@@ -11,21 +18,6 @@ const repo =
   import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO ??
   "jayjxon/brain2heart.org";
 const useLocalStorage = import.meta.env.PUBLIC_KEYSTATIC_LOCAL === "1";
-
-const text = (label: string) =>
-  fields.text({ label, validation: { isRequired: true } });
-const optionalText = (label: string) => fields.text({ label });
-const multiline = (label: string) =>
-  fields.text({ label, multiline: true, validation: { isRequired: true } });
-const optionalMultiline = (label: string) =>
-  fields.text({ label, multiline: true });
-
-const image = (label: string) =>
-  fields.image({
-    label,
-    directory: "public/assets/photos",
-    publicPath: "/assets/photos/",
-  });
 
 const pageSchema = () => ({
   title: text("Browser title"),

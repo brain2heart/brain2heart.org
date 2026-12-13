@@ -1,43 +1,13 @@
 import { fields } from "@keystatic/core";
 import { block, repeating, wrapper } from "@keystatic/core/content-components";
-
-const requiredText = (label: string, description?: string) =>
-  fields.text({
-    label,
-    description,
-    validation: { isRequired: true },
-  });
-
-const optionalText = (label: string, description?: string) =>
-  fields.text({ label, description });
-
-const requiredMultiline = (label: string, description?: string) =>
-  fields.text({
-    label,
-    description,
-    multiline: true,
-    validation: { isRequired: true },
-  });
-
-const optionalMultiline = (label: string, description?: string) =>
-  fields.text({ label, description, multiline: true });
-
-const image = (label: string, description?: string) =>
-  fields.image({
-    label,
-    description,
-    directory: "public/assets/photos",
-    publicPath: "/assets/photos/",
-  });
-
-const requiredImage = (label: string, description?: string) =>
-  fields.image({
-    label,
-    description,
-    directory: "public/assets/photos",
-    publicPath: "/assets/photos/",
-    validation: { isRequired: true },
-  });
+import {
+  image,
+  optionalMultiline,
+  optionalText,
+  requiredImage,
+  requiredMultiline,
+  requiredText,
+} from "./keystatic-fields";
 
 const tone = () =>
   fields.select({

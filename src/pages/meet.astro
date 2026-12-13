@@ -3,9 +3,9 @@ import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBand from "../components/blocks/CtaBand.astro";
 import PageHead from "../components/blocks/PageHead.astro";
-import Photo from "../components/Photo.astro";
 import Section from "../components/Section.astro";
 import SectionHead from "../components/SectionHead.astro";
+import TeamCard from "../components/TeamCard.astro";
 
 const page = await getEntry("sitePages", "meet");
 if (!page) throw new Error("Missing team page settings");
@@ -18,28 +18,12 @@ const regional = team.filter((person) => person.data.group === "regional");
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+  <PageHead heading={page.data.heading} lede={page.data.lede} />
 
   <Section>
     <SectionHead heading="Executive board" />
     <ul class="team-grid">
-      {executive.map((person) => (
-        <li class="team-card">
-          {person.data.photo ? (
-            <Photo
-              src={person.data.photo}
-              alt={person.data.photoAlt ?? person.data.name}
-              loading="lazy"
-            />
-          ) : (
-            <span class="team-initials" aria-hidden="true">
-              {person.data.initials}
-            </span>
-          )}
-          <strong>{person.data.name}</strong>
-          <span>{person.data.role}</span>
-        </li>
-      ))}
+      {executive.map((person) => <TeamCard person={person} />)}
     </ul>
   </Section>
 
@@ -49,23 +33,7 @@ const regional = team.filter((person) => person.data.group === "regional");
       intro="Directors run local mentorship sessions, partner with schools and libraries, and support their chapter's mentors."
     />
     <ul class="team-grid">
-      {regional.map((person) => (
-        <li class="team-card">
-          {person.data.photo ? (
-            <Photo
-              src={person.data.photo}
-              alt={person.data.photoAlt ?? person.data.name}
-              loading="lazy"
-            />
-          ) : (
-            <span class="team-initials" aria-hidden="true">
-              {person.data.initials}
-            </span>
-          )}
-          <strong>{person.data.name}</strong>
-          <span>{person.data.role}</span>
-        </li>
-      ))}
+      {regional.map((person) => <TeamCard person={person} />)}
     </ul>
   </Section>
 

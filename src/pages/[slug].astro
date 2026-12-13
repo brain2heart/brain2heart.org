@@ -4,7 +4,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import components from "../components/mdx";
 
 export async function getStaticPaths() {
+  // Fixed pages in src/pages own these paths; a content page with the same
+  // slug would silently shadow one of them.
+  const reservedSlugs = new Set(["contact", "donate", "events", "faq", "meet"]);
   const pages = await getCollection("pages", ({ id }) => id !== "home");
+  for (const page of pages) {
+    if (reservedSlugs.has(page.id)) {
+      throw new Error(
+        `Content page "${page.id}" collides with a fixed route. Rename it in src/content/pages.`,
+      );
+    }
+  }
   return pages.map((page) => ({
     params: { slug: page.id },
     props: { page },

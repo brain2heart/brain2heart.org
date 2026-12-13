@@ -1,16 +1,20 @@
 ---
-import BulletList from "../BulletList.astro";
-import ButtonRow from "../ButtonRow.astro";
 import Photo from "../Photo.astro";
-import RichText from "../RichText.astro";
 import Section from "../Section.astro";
+
+interface Props {
+  heading: string;
+  media?: string;
+  mediaAlt?: string;
+  caption?: string;
+  mediaPosition?: "left" | "right";
+  mediaStyle?: "landscape" | "portrait" | "plain" | "card";
+  tone?: "sand" | "blush" | "stone";
+  id?: string;
+}
 
 const {
   heading,
-  body,
-  bullets = [],
-  note,
-  buttons = [],
   media,
   mediaAlt,
   caption,
@@ -41,13 +45,7 @@ const mediaClass =
 
     <div class="prose">
       <h2>{heading}</h2>
-      <RichText content={body} />
-      <BulletList items={bullets} />
-      <RichText content={note} />
-      <ButtonRow buttons={buttons} />
-      {Astro.slots.has("default") && (
-        <div class="rich-text"><slot /></div>
-      )}
+      <slot />
     </div>
 
     {media && mediaPosition !== "left" && (

@@ -12,7 +12,11 @@ const links = [
   { href: "/contact/", label: "Contact" },
 ];
 
-const isCurrent = (href: string) => path === href.replace(/\/+$/, "");
+const isCurrent = (href: string) => {
+  const target = href.replace(/\/+$/, "") || "/";
+  if (target === "/") return path === "/";
+  return path === target || path.startsWith(`${target}/`);
+};
 ---
 
 <header class="site-header" data-header>

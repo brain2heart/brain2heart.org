@@ -1,6 +1,13 @@
 ---
 import Photo from "../Photo.astro";
 
+interface Props {
+  quote: string;
+  attribution: string;
+  image: string;
+  imageAlt: string;
+}
+
 const { quote, attribution, image, imageAlt } = Astro.props;
 ---
 

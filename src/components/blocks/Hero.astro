@@ -1,8 +1,19 @@
 ---
-import ButtonRow from "../ButtonRow.astro";
 import Headline from "../Headline.astro";
 import Photo from "../Photo.astro";
 import RichText from "../RichText.astro";
+
+interface Props {
+  heading: string;
+  lede: string;
+  image: string;
+  imageAlt: string;
+  dotImage?: string;
+  dotAlt?: string;
+  badgeValue?: string;
+  badgeLabel?: string;
+  note?: string;
+}
 
 const {
   heading,
@@ -14,7 +25,6 @@ const {
   badgeValue,
   badgeLabel,
   note,
-  buttons = [],
 } = Astro.props;
 ---
 
@@ -23,7 +33,6 @@ const {
     <div class="hero-copy">
       <Headline text={heading} level={1} />
       <RichText content={lede} class="lede" />
-      <ButtonRow buttons={buttons} />
       <slot />
       {note && <p class="hero-note">{note}</p>}
     </div>

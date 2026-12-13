@@ -54,14 +54,9 @@
 
     if (window.matchMedia) {
       var desktop = window.matchMedia("(min-width: 901px)");
-      var onDesktopChange = function (event) {
+      desktop.addEventListener("change", function (event) {
         if (event.matches) closeNav(false);
-      };
-      if (desktop.addEventListener) {
-        desktop.addEventListener("change", onDesktopChange);
-      } else {
-        desktop.addListener(onDesktopChange);
-      }
+      });
     }
   }
 
@@ -69,13 +64,18 @@
     var setHeaderState = function () {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
     };
+    var scrollTick = false;
+    var onScroll = function () {
+      if (scrollTick) return;
+      scrollTick = true;
+      window.requestAnimationFrame(function () {
+        setHeaderState();
+        scrollTick = false;
+      });
+    };
     setHeaderState();
-    window.addEventListener("scroll", setHeaderState, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
-
-  document.querySelectorAll("[data-year]").forEach(function (node) {
-    node.textContent = String(new Date().getFullYear());
-  });
 
   // Fade and lift blocks into view as the page scrolls.
   if (!reduceMotion && "IntersectionObserver" in window) {
@@ -100,10 +100,14 @@
       ".section > .wrap > .form-card",
     ];
 
+    var seen = new Set();
     var targets = [];
     selectors.forEach(function (selector) {
       document.querySelectorAll(selector).forEach(function (node) {
-        if (targets.indexOf(node) === -1) targets.push(node);
+        if (!seen.has(node)) {
+          seen.add(node);
+          targets.push(node);
+        }
       });
     });
 

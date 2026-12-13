@@ -3,15 +3,27 @@ import BulletList from "../BulletList.astro";
 import Photo from "../Photo.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
+import { parseLines, parseStats } from "../../lib/text";
+
+interface Props {
+  heading: string;
+  intro?: string;
+  stats: string;
+  listHeading?: string;
+  bullets?: string;
+  asideImage?: string;
+  asideAlt?: string;
+  asideCaption?: string;
+  tone?: "sand" | "blush" | "stone";
+  id?: string;
+}
 
 const {
   heading,
   intro,
-  items = [],
   stats,
   listHeading,
   bullets,
-  aside,
   asideImage,
   asideAlt,
   asideCaption,
@@ -19,39 +31,11 @@ const {
   id,
 } = Astro.props;
 
-const statItems: Array<{ value: string; label: string }> = stats
-  ? String(stats)
-      .split("\n")
-      .map((line) => {
-        const [value, ...label] = line.split("|");
-        return {
-          value: (value ?? "").trim(),
-          label: label.join("|").trim(),
-        };
-      })
-      .filter((item) => item.value && item.label)
-  : items;
+const statItems = parseStats(stats);
+const bulletItems = parseLines(bullets).map((text) => ({ text }));
 
-const bulletItems =
-  typeof bullets === "string"
-    ? bullets
-        .split("\n")
-        .map((text) => text.trim())
-        .filter(Boolean)
-        .map((text) => ({ text }))
-    : (bullets ?? []);
-
-const statsAside =
-  aside ??
-  (asideImage
-    ? {
-        image: asideImage,
-        alt: asideAlt ?? "",
-        caption: asideCaption ?? "",
-      }
-    : undefined);
-
-const hasFollow = bulletItems.length > 0 || Boolean(statsAside);
+const hasAside = Boolean(asideImage);
+const hasFollow = bulletItems.length > 0 || hasAside;
 ---
 
 <Section tone={tone} id={id}>
@@ -67,15 +51,21 @@ const hasFollow = bulletItems.length > 0 || Boolean(statsAside);
   </div>
 
   {hasFollow && (
-    <div class:list={["split", "stats-follow", !statsAside && "stats-follow--single"]}>
+    <div
+      class:list={[
+        "split",
+        "stats-follow",
+        !hasAside && "stats-follow--single",
+      ]}
+    >
       <div>
         {listHeading && <h3>{listHeading}</h3>}
         <BulletList items={bulletItems} />
       </div>
-      {statsAside?.image && (
+      {asideImage && (
         <div class="stats-aside">
-          <Photo src={statsAside.image} alt={statsAside.alt} />
-          <p>{statsAside.caption}</p>
+          <Photo src={asideImage} alt={asideAlt ?? ""} />
+          {asideCaption && <p>{asideCaption}</p>}
         </div>
       )}
     </div>

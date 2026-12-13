@@ -64,6 +64,13 @@ const structuredData = {
     ...pageSchemas,
   ],
 };
+
+// JSON.stringify does not escape <, so a CMS string containing </script>
+// could close the tag early. Escape it (and the JS line separators).
+const structuredDataJson = JSON.stringify(structuredData)
+  .replace(/</g, "\\u003c")
+  .replace(/\u2028/g, "\\u2028")
+  .replace(/\u2029/g, "\\u2029");
 ---
 
 <!doctype html>
@@ -118,7 +125,7 @@ const structuredData = {
     <meta name="twitter:image" content={socialImage.href} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    <script type="application/ld+json" set:html={structuredDataJson}></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

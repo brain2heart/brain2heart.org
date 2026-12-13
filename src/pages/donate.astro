@@ -13,12 +13,12 @@ const email = "brain2heartorg@gmail.com";
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+  <PageHead heading={page.data.heading} lede={page.data.lede} />
 
   <Section>
-    <div class="split" style="align-items: start;">
+    <div class="split split--start">
       <div>
-        <h2 style="margin-bottom: 20px;">Where your money goes</h2>
+        <h2 class="contact-heading">Where your money goes</h2>
         <ul class="checklist">
           {page.data.items.map((item) => (
             <li><strong>{item.title}:</strong> {item.text}</li>

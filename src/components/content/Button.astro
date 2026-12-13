@@ -1,16 +1,17 @@
 ---
+import { buttonClass, isExternalLink } from "../../lib/links";
+
 interface Props {
   href: string;
   variant?: "primary" | "ghost" | "light" | "link";
 }
 
 const { href, variant = "primary" } = Astro.props;
-const external = /^https?:\/\//.test(href);
-const className = variant === "link" ? "text-link" : `btn btn--${variant}`;
+const external = isExternalLink(href);
 ---
 
 <a
-  class={className}
+  class={buttonClass(variant)}
   href={href}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener" : undefined}

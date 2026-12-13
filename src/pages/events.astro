@@ -1,11 +1,11 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EventCard from "../components/EventCard.astro";
 import PageHead from "../components/blocks/PageHead.astro";
 import RichText from "../components/RichText.astro";
 import Section from "../components/Section.astro";
 import SectionHead from "../components/SectionHead.astro";
-import { formatEventDateRange } from "../lib/text";
 
 const page = await getEntry("sitePages", "events");
 if (!page) throw new Error("Missing events page settings");
@@ -27,36 +27,13 @@ const past = events
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <PageHead heading={page.data.heading} lede={page.data.lede} buttons={[]} />
+  <PageHead heading={page.data.heading} lede={page.data.lede} />
 
   <Section>
     <SectionHead heading="Upcoming" />
     {upcoming.length > 0 ? (
       <div class="events">
-        {upcoming.map((event) => (
-          <article class="event-card">
-            <div>
-              <h3>
-                <a href={`/events/${event.id}/`}>{event.data.title}</a>
-              </h3>
-              <p>{event.data.description}</p>
-              {event.data.registrationUrl && (
-                <a
-                  class="text-link event-register"
-                  href={event.data.registrationUrl}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Register <span aria-hidden="true">→</span>
-                </a>
-              )}
-            </div>
-            <span class="event-meta">
-              {formatEventDateRange(event.data.startDate, event.data.endDate)}
-              {event.data.location ? ` · ${event.data.location}` : ""}
-            </span>
-          </article>
-        ))}
+        {upcoming.map((event) => <EventCard event={event} showRegister />)}
       </div>
     ) : (
       <div class="empty-state">
@@ -69,20 +46,7 @@ const past = events
     <Section tone="blush">
       <SectionHead heading="Past events" />
       <div class="events">
-        {past.map((event) => (
-          <article class="event-card">
-            <div>
-              <h3>
-                <a href={`/events/${event.id}/`}>{event.data.title}</a>
-              </h3>
-              <p>{event.data.description}</p>
-            </div>
-            <span class="event-meta">
-              {formatEventDateRange(event.data.startDate, event.data.endDate)}
-              {event.data.location ? ` · ${event.data.location}` : ""}
-            </span>
-          </article>
-        ))}
+        {past.map((event) => <EventCard event={event} />)}
       </div>
     </Section>
   )}

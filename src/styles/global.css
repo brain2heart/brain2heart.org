@@ -872,6 +872,18 @@ a.card:hover h3 { color: var(--pink-ink); }
 }
 .form-note { margin-top: 14px; font-size: 13px; color: var(--sage); }
 
+/* Contact and donate page details */
+.split--start { align-items: start; }
+.contact-heading { margin-bottom: 20px; }
+.contact-email { font-size: 1.15rem; }
+.contact-subhead { margin: 34px 0 12px; font-size: 1.25rem; }
+.contact-note { max-width: 40ch; }
+.contact-list-link { margin-top: 12px; }
+.contact-form-title {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin-bottom: 18px;
+}
+
 /* ---------- Donate ---------- */
 .donate-frame {
   width: 100%;
@@ -1199,7 +1211,8 @@ a.card:hover h3 { color: var(--pink-ink); }
     transition-duration: 0.01ms !important;
   }
   .marquee-track { animation: none; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1 !important; transform: none; }
+  .reveal.is-revealed { animation: none !important; }
   .btn:hover,
   .btn:active,
   .card:hover,
@@ -1450,12 +1463,6 @@ a.card:hover .card-link::after { transform: translateX(4px); }
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: fade 0.15s ease reverse both; }
 ::view-transition-new(root) { animation: fade 0.25s ease 0.05s both; }
-
-/* Final safety net: motion-free users always see the content */
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1 !important; }
-  .reveal.is-revealed { animation: none !important; }
-}
 
 /* Mobile rows use an arrow instead of the desktop underline. This lives
    after the underline rules so the arrow wins at narrow widths. */

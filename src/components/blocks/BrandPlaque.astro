@@ -2,6 +2,11 @@
 import Photo from "../Photo.astro";
 import Section from "../Section.astro";
 
+interface Props {
+  image: string;
+  alt: string;
+}
+
 const { image, alt } = Astro.props;
 ---
 

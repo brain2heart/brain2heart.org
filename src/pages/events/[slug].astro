@@ -83,11 +83,7 @@ const breadcrumbSchema = {
   type="article"
   jsonLd={[eventSchema, breadcrumbSchema]}
 >
-  <PageHead
-    heading={event.data.title}
-    lede={event.data.description}
-    buttons={[]}
-  />
+  <PageHead heading={event.data.title} lede={event.data.description} />
 
   <Section>
     <article class="event-detail">

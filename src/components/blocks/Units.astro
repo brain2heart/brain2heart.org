@@ -1,18 +1,20 @@
 ---
-import ButtonRow from "../ButtonRow.astro";
 import Section from "../Section.astro";
 import SectionHead from "../SectionHead.astro";
 
-const { heading, intro, items = [], buttons = [], tone, id } = Astro.props;
+interface Props {
+  heading: string;
+  intro?: string;
+  tone?: "sand" | "blush" | "stone";
+  id?: string;
+}
+
+const { heading, intro, tone, id } = Astro.props;
 ---
 
 <Section tone={tone} id={id}>
   <SectionHead heading={heading} intro={intro} />
   <div class="units">
-    {items.map((item: string) => (
-      <div class="unit"><strong>{item}</strong></div>
-    ))}
     <slot />
   </div>
-  <ButtonRow buttons={buttons} />
 </Section>

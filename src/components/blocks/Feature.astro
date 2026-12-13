@@ -1,10 +1,16 @@
 ---
-import ButtonRow from "../ButtonRow.astro";
 import Photo from "../Photo.astro";
-import RichText from "../RichText.astro";
 import Section from "../Section.astro";
 
-const { heading, body, image, imageAlt, buttons = [], tone, id } = Astro.props;
+interface Props {
+  heading: string;
+  image: string;
+  imageAlt: string;
+  tone?: "sand" | "blush" | "stone";
+  id?: string;
+}
+
+const { heading, image, imageAlt, tone, id } = Astro.props;
 ---
 
 <Section tight tone={tone} id={id}>
@@ -14,11 +20,7 @@ const { heading, body, image, imageAlt, buttons = [], tone, id } = Astro.props;
     </div>
     <div class="feature-copy">
       <h2>{heading}</h2>
-      <RichText content={body} />
-      <ButtonRow buttons={buttons} />
-      {Astro.slots.has("default") && (
-        <div class="rich-text"><slot /></div>
-      )}
+      <div class="rich-text"><slot /></div>
     </div>
   </div>
 </Section>

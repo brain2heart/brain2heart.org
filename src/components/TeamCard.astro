@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Photo from "./Photo.astro";
+
+interface Props {
+  person: CollectionEntry<"team">;
+}
+
+const { person } = Astro.props;
+---
+
+<li class="team-card">
+  {person.data.photo ? (
+    <Photo
+      src={person.data.photo}
+      alt={person.data.photoAlt ?? person.data.name}
+      loading="lazy"
+    />
+  ) : (
+    <span class="team-initials" aria-hidden="true">
+      {person.data.initials}
+    </span>
+  )}
+  <strong>{person.data.name}</strong>
+  <span>{person.data.role}</span>
+</li>
