@@ -14,6 +14,7 @@ const team = (await getCollection("team")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const executive = team.filter((person) => person.data.group === "executive");
+const advisors = team.filter((person) => person.data.group === "advisor");
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
@@ -23,6 +24,13 @@ const executive = team.filter((person) => person.data.group === "executive");
     <SectionHead heading="Executive board" />
     <ul class="team-grid">
       {executive.map((person) => <TeamCard person={person} />)}
+    </ul>
+  </Section>
+
+  <Section tone="blush">
+    <SectionHead heading="Advisors" />
+    <ul class="team-grid">
+      {advisors.map((person) => <TeamCard person={person} />)}
     </ul>
   </Section>
 

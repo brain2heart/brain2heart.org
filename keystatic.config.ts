@@ -155,7 +155,7 @@ export default config({
           label: "Group",
           options: [
             { label: "Executive board", value: "executive" },
-            { label: "Regional director", value: "regional" },
+            { label: "Advisor", value: "advisor" },
           ],
           defaultValue: "executive",
         }),
