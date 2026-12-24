@@ -34,8 +34,9 @@ const {
 const statItems = parseStats(stats);
 const bulletItems = parseLines(bullets).map((text) => ({ text }));
 
+const hasList = bulletItems.length > 0 || Boolean(listHeading);
 const hasAside = Boolean(asideImage);
-const hasFollow = bulletItems.length > 0 || hasAside;
+const hasFollow = hasList || hasAside;
 ---
 
 <Section tone={tone} id={id}>
@@ -55,13 +56,15 @@ const hasFollow = bulletItems.length > 0 || hasAside;
       class:list={[
         "split",
         "stats-follow",
-        !hasAside && "stats-follow--single",
+        (!hasList || !hasAside) && "stats-follow--single",
       ]}
     >
-      <div>
-        {listHeading && <h3>{listHeading}</h3>}
-        <BulletList items={bulletItems} />
-      </div>
+      {hasList && (
+        <div>
+          {listHeading && <h3>{listHeading}</h3>}
+          <BulletList items={bulletItems} />
+        </div>
+      )}
       {asideImage && (
         <div class="stats-aside">
           <Photo src={asideImage} alt={asideAlt ?? ""} />

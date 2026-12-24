@@ -39,7 +39,10 @@
 
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
 
 body {
   margin: 0;
@@ -99,9 +102,22 @@ figure { margin: 0; }
 .section-head > .section-intro p:last-child { margin-bottom: 0; }
 
 .rich-text > p:last-child,
-.rich-text > ul:last-child { margin-bottom: 0; }
-.rich-text ul { margin: 1em 0; padding-left: 1.25em; }
-.rich-text li { margin: 0.35em 0; }
+.rich-text > ul:last-child,
+.rich-text > ol:last-child { margin-bottom: 0; }
+.prose ul,
+.prose ol,
+.rich-text ul,
+.rich-text ol,
+.faq details ul,
+.faq details ol {
+  margin: 1em 0;
+  padding-left: 1.25em;
+}
+.prose li,
+.rich-text li,
+.faq details li { margin: 0.35em 0; }
+.prose .checklist,
+.rich-text .checklist { padding-left: 0; }
 
 .skip {
   position: absolute;
@@ -335,7 +351,7 @@ p:last-child { margin-bottom: 0; }
 
 .hero-badge {
   position: absolute;
-  left: clamp(-16px, -2vw, -28px);
+  left: clamp(-28px, -2vw, -16px);
   bottom: 30px;
   display: flex;
   flex-direction: column;
@@ -894,6 +910,7 @@ figure figcaption {
 
 /* ---------- Donate ---------- */
 .donate-frame {
+  display: block;
   width: 100%;
   min-height: 720px;
   border: 1px solid var(--line);
@@ -1014,7 +1031,9 @@ figure figcaption {
   font-size: 14px;
 }
 .event-meta {
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1081,10 +1100,20 @@ figure figcaption {
 /* Freeform prose written between components in the MDX editor. */
 .mdx-content > :where(p, h2, h3, ul, ol, blockquote) {
   width: 100%;
-  max-width: 68ch;
+  max-width: calc(68ch + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.mdx-content > :where(h2, h3) {
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+}
+.mdx-content > :where(ul, ol) {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: calc(var(--gutter) + 1.25em);
+}
+.mdx-content > :where(h2, h3, ul, ol, blockquote):first-child { margin-top: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
@@ -1209,36 +1238,6 @@ figure figcaption {
   .team-card .team-initials { width: 100%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .marquee-track { animation: none; }
-  .reveal { opacity: 1 !important; transform: none; }
-  .reveal.is-revealed { animation: none !important; }
-  .btn:hover,
-  .btn:active,
-  .card:hover,
-  .chapter-card:hover,
-  .team-card:hover,
-  .step:hover .step-num,
-  .unit:hover,
-  .split-media--card:hover,
-  .footer-col a:hover,
-  .socials a:hover,
-  .hero-dot:hover,
-  .brand:hover b { transform: none; }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) { animation: none !important; }
-}
-
 /* ---------- Brand plaque ---------- */
 .brand-plaque {
   display: flex;
@@ -1273,14 +1272,24 @@ figure figcaption {
   to { opacity: 1; transform: none; }
 }
 
-/* Header: soft elevation once the page scrolls */
+/* Header: soft elevation once the page scrolls. Keep backdrop-filter off
+   the header itself: it would become the containing block for the fixed
+   mobile nav/backdrop and collapse the backdrop. */
 .site-header { transition: background 0.3s ease, box-shadow 0.3s ease; }
 .site-header.is-scrolled {
   background: rgba(250, 248, 245, 0.94);
   box-shadow: 0 10px 30px rgba(31, 42, 38, 0.07);
 }
 @supports (backdrop-filter: blur(1px)) {
-  .site-header.is-scrolled { backdrop-filter: blur(12px); }
+  .site-header.is-scrolled { background: transparent; }
+  .site-header.is-scrolled::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(12px);
+  }
 }
 
 /* Wordmark: the 2 gives a small hello on hover */
@@ -1462,10 +1471,11 @@ a.card:hover .card-link::after { transform: translateX(4px); }
 .page-head .wrap > *:nth-child(3) { animation-delay: 0.16s; }
 
 /* Scroll reveals, marked up by site.js. Uses an animation so it never
-   overrides an element's own hover transitions. */
+   overrides an element's own hover transitions after it finishes. */
 .reveal { opacity: 0; }
 .reveal.is-revealed {
-  animation: rise 0.7s var(--ease-out) var(--reveal-delay, 0ms) both;
+  opacity: 1;
+  animation: rise 0.7s var(--ease-out) var(--reveal-delay, 0ms) backwards;
 }
 
 /* Page-to-page fade where cross-document view transitions exist */
@@ -1492,4 +1502,44 @@ a.card:hover .card-link::after { transform: translateX(4px); }
     transform: none;
   }
   .nav .nav-donate .nav-link::after { display: none; }
+}
+
+/* Keep this last: it must override the motion rules above. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track { animation: none; }
+  .reveal { opacity: 1 !important; transform: none; }
+  .reveal.is-revealed { animation: none !important; }
+  .btn:hover,
+  .btn:active,
+  .btn--small:hover,
+  .brand:hover b,
+  a.card:hover,
+  a.card:hover .card-link::after,
+  .hero-art:hover .hero-photo,
+  .hero-dot:hover,
+  .split-media:hover img,
+  .split-media--card:hover,
+  .feature-media:hover img,
+  .quote-inner:hover .quote-photo,
+  .step:hover .step-num,
+  .unit:hover,
+  .chapter-card:hover,
+  .team-card:hover,
+  .chapter-card:hover img,
+  .team-card:hover img,
+  .team-card:hover .team-initials,
+  .footer-col a:hover,
+  .socials a:hover { transform: none !important; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
 }
