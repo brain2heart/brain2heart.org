@@ -40,7 +40,7 @@ const team = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    group: z.enum(["executive", "regional"]),
+    group: z.enum(["executive", "advisor"]),
     photo: z.string().optional(),
     photoAlt: z.string().optional(),
     initials: z.string().optional(),

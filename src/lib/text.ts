@@ -39,6 +39,11 @@ export function formatEventDate(value: Date): string {
   return eventDate.format(value);
 }
 
+/** UTC ISO date (YYYY-MM-DD) for date-only comparisons in markup and scripts. */
+export function eventDateValue(value: Date): string {
+  return value.toISOString().slice(0, 10);
+}
+
 export function formatEventDateRange(start: Date, end?: Date): string {
   if (!end || end.getTime() === start.getTime()) {
     return formatEventDate(start);

@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/blocks/PageHead.astro";
 import RichText from "../../components/RichText.astro";
 import Section from "../../components/Section.astro";
-import { formatEventDateRange } from "../../lib/text";
+import { eventDateValue, formatEventDateRange } from "../../lib/text";
 
 export async function getStaticPaths() {
   const events = await getCollection("events", ({ data }) => !data.draft);
@@ -18,6 +18,8 @@ const { event } = Astro.props;
 const today = new Date();
 today.setUTCHours(0, 0, 0, 0);
 const isPast = (event.data.endDate ?? event.data.startDate) < today;
+const startDate = eventDateValue(event.data.startDate);
+const endDate = eventDateValue(event.data.endDate ?? event.data.startDate);
 const dateLabel = formatEventDateRange(
   event.data.startDate,
   event.data.endDate,
@@ -86,11 +88,19 @@ const breadcrumbSchema = {
   <PageHead heading={event.data.title} lede={event.data.description} />
 
   <Section>
-    <article class="event-detail">
+    <article
+      class="event-detail"
+      data-event-detail
+      data-event-start={startDate}
+      data-event-end={endDate}
+    >
       <div class="event-detail-meta">
         <span>{dateLabel}</span>
         {event.data.location && <span>{event.data.location}</span>}
-        <span class:list={["event-status", isPast && "event-status--past"]}>
+        <span
+          class:list={["event-status", isPast && "event-status--past"]}
+          data-event-status
+        >
           {isPast ? "Past event" : "Upcoming event"}
         </span>
       </div>
@@ -104,18 +114,22 @@ const breadcrumbSchema = {
         <p class="muted">More details will be added soon.</p>
       )}
 
-      {!isPast && event.data.registrationUrl && (
+      {event.data.registrationUrl && (
         <a
           class="btn btn--primary event-register-detail"
           href={event.data.registrationUrl}
           target="_blank"
           rel="noopener"
+          data-event-register
+          hidden={isPast}
         >
           Register
         </a>
       )}
 
-      {isPast && <p class="muted event-past-note">This event has passed.</p>}
+      <p class="muted event-past-note" data-event-past-note hidden={!isPast}>
+        This event has passed.
+      </p>
 
       <a class="text-link event-back" href="/events/">← All events</a>
     </article>

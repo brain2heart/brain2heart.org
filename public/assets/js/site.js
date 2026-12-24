@@ -77,6 +77,65 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  // Event dates are date-only values compared against UTC midnight, matching
+  // the build-time logic. Re-check in the browser so a static deployment does
+  // not keep saying "Upcoming" after the event date has passed.
+  function eventToday() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  var eventDetail = document.querySelector("[data-event-detail]");
+  if (eventDetail) {
+    var detailPast =
+      (eventDetail.getAttribute("data-event-end") || "") < eventToday();
+    var eventStatus = eventDetail.querySelector("[data-event-status]");
+    if (eventStatus) {
+      eventStatus.textContent = detailPast ? "Past event" : "Upcoming event";
+      eventStatus.classList.toggle("event-status--past", detailPast);
+    }
+    var detailRegister = eventDetail.querySelector("[data-event-register]");
+    if (detailRegister) detailRegister.hidden = detailPast;
+    var detailPastNote = eventDetail.querySelector("[data-event-past-note]");
+    if (detailPastNote) detailPastNote.hidden = !detailPast;
+  }
+
+  var upcomingList = document.querySelector('[data-events-list="upcoming"]');
+  var pastList = document.querySelector('[data-events-list="past"]');
+  if (upcomingList && pastList) {
+    var listToday = eventToday();
+    var upcomingCards = [];
+    var pastCards = [];
+    document.querySelectorAll("[data-event-card]").forEach(function (card) {
+      var cardPast =
+        (card.getAttribute("data-event-end") || "") < listToday;
+      var register = card.querySelector(".event-register");
+      if (register) register.hidden = cardPast;
+      (cardPast ? pastCards : upcomingCards).push(card);
+    });
+    upcomingCards.sort(function (a, b) {
+      return (a.getAttribute("data-event-start") || "").localeCompare(
+        b.getAttribute("data-event-start") || ""
+      );
+    });
+    pastCards.sort(function (a, b) {
+      return (b.getAttribute("data-event-start") || "").localeCompare(
+        a.getAttribute("data-event-start") || ""
+      );
+    });
+    upcomingCards.forEach(function (card) {
+      upcomingList.appendChild(card);
+    });
+    pastCards.forEach(function (card) {
+      pastList.appendChild(card);
+    });
+    upcomingList.hidden = upcomingCards.length === 0;
+    pastList.hidden = pastCards.length === 0;
+    var emptyState = document.querySelector("[data-events-empty]");
+    if (emptyState) emptyState.hidden = upcomingCards.length > 0;
+    var pastSection = document.getElementById("past-events");
+    if (pastSection) pastSection.hidden = pastCards.length === 0;
+  }
+
   // Fade and lift blocks into view as the page scrolls.
   if (!reduceMotion && "IntersectionObserver" in window) {
     var selectors = [

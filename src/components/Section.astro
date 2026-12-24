@@ -3,16 +3,18 @@ interface Props {
   id?: string;
   tone?: "sand" | "blush" | "stone";
   tight?: boolean;
+  hidden?: boolean;
   class?: string;
 }
 
-const { id, tone, tight = false, class: className } = Astro.props;
+const { id, tone, tight = false, hidden = false, class: className } = Astro.props;
 const toneClass =
   tone === "blush" ? "section--blush" : tone === "stone" ? "section--stone" : "";
 ---
 
 <section
   id={id}
+  hidden={hidden}
   class:list={["section", tight && "section--tight", toneClass, className]}
 >
   <div class="wrap">

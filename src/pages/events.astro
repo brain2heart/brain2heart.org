@@ -31,23 +31,22 @@ const past = events
 
   <Section>
     <SectionHead heading="Upcoming" />
-    {upcoming.length > 0 ? (
-      <div class="events">
-        {upcoming.map((event) => <EventCard event={event} showRegister />)}
-      </div>
-    ) : (
-      <div class="empty-state">
-        {page.data.note && <RichText content={page.data.note} />}
-      </div>
-    )}
+    <div
+      class="events"
+      data-events-list="upcoming"
+      hidden={upcoming.length === 0}
+    >
+      {upcoming.map((event) => <EventCard event={event} showRegister />)}
+    </div>
+    <div class="empty-state" data-events-empty hidden={upcoming.length > 0}>
+      {page.data.note && <RichText content={page.data.note} />}
+    </div>
   </Section>
 
-  {past.length > 0 && (
-    <Section tone="blush">
-      <SectionHead heading="Past events" />
-      <div class="events">
-        {past.map((event) => <EventCard event={event} />)}
-      </div>
-    </Section>
-  )}
+  <Section tone="blush" id="past-events" hidden={past.length === 0}>
+    <SectionHead heading="Past events" />
+    <div class="events" data-events-list="past" hidden={past.length === 0}>
+      {past.map((event) => <EventCard event={event} />)}
+    </div>
+  </Section>
 </BaseLayout>
