@@ -390,7 +390,7 @@ p:last-child { margin-bottom: 0; }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 46s linear infinite;
+  animation: marquee 120s linear infinite;
 }
 .marquee-group {
   display: flex;
@@ -422,6 +422,12 @@ p:last-child { margin-bottom: 0; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: clamp(16px, 2vw, 24px);
+}
+/* Four-card groups fit 3+1 at desktop with auto-fit; use a balanced 2x2. */
+@media (min-width: 760px) {
+  .cards:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .card {
@@ -466,7 +472,7 @@ a.card:hover h3 { color: var(--pink-ink); }
 .split-media--portrait img { aspect-ratio: 4 / 5; }
 .split-media--landscape img { aspect-ratio: 4 / 3; }
 
-.figure figcaption {
+figure figcaption {
   margin-top: 12px;
   font-size: 12.5px;
   letter-spacing: 0.04em;
