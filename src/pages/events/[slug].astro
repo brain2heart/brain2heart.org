@@ -105,13 +105,11 @@ const breadcrumbSchema = {
         </span>
       </div>
 
-      {event.data.details ? (
+      {event.data.details && (
         <RichText
           content={event.data.details}
           class="prose event-detail-body"
         />
-      ) : (
-        <p class="muted">More details will be added soon.</p>
       )}
 
       {event.data.registrationUrl && (
